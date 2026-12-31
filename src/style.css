@@ -36,7 +36,7 @@ h1,h2,h3,p{margin:0}
 .trip{display:block;width:100%;text-align:left;margin-top:14px;min-height:46px}
 .trip b{font:800 23px/1.1 var(--cond)}.trip span{font-size:15px;opacity:.92}
 .trip .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.rail{position:relative;height:6px;border-radius:3px;background:#0003;margin-top:12px}
+.rail{position:relative;height:6px;border-radius:3px;background:#0003;margin-top:18px}
 .rail i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#fff}
 .rail em{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;color:var(--red2);display:grid;place-items:center}
 .rail em .ic{width:19px;height:19px}
@@ -95,7 +95,7 @@ h1,h2,h3,p{margin:0}
 .goals{display:grid;gap:8px}.goals div{display:flex;gap:11px;align-items:center;font-weight:600}.goals i{flex:none;width:28px;height:28px;border-radius:50%;border:2px dashed var(--mut);display:grid;place-items:center;color:#fff}.goals i.on{background:var(--c);border:0}.goals i .ic{width:18px;height:18px}
 .stats{display:flex;gap:22px;flex-wrap:wrap}.stats div{font-size:14px;color:var(--mut)}.stats b{display:block;font:800 27px/1 var(--cond);color:var(--ink)}
 .how{margin:0;padding:0;list-style:none;display:grid;gap:8px}.how li{padding-left:20px;position:relative;line-height:1.35}.how li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--c)}
-.levels{display:grid;grid-template-rows:repeat(2,44px);grid-auto-flow:column;grid-auto-columns:44px;gap:6px;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none}.levels::-webkit-scrollbar{display:none}
+.levels{display:grid;grid-template-rows:repeat(2,44px);grid-auto-flow:column;grid-auto-columns:44px;gap:6px;overflow-x:auto;margin:0 -20px;padding:7px 20px;scrollbar-width:none}.levels::-webkit-scrollbar{display:none}
 .levels button{border-radius:12px;background:var(--soft);font:800 18px var(--cond)}.levels button.ok{background:var(--c);color:#fff}.levels button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
 .foot{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(14px + var(--sb));background:var(--bg);border-top:1px solid var(--line);display:flex;gap:10px;justify-content:center}
 .btn{height:56px;border-radius:18px;background:var(--red);color:#fff;font:800 24px var(--cond);flex:1;max-width:420px;padding:0 18px;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -152,3 +152,5 @@ input[type=range]{width:100%;accent-color:var(--red);height:34px}
 .kb button{flex:1;max-width:44px;height:50px;border-radius:9px;font-size:22px;touch-action:manipulation}
 .play:has(.notools) .kb{padding-bottom:calc(8px + var(--sb))}
 .kb button.w{flex:1.55;max-width:70px;font:700 15px Barlow}
+
+.giro{position:absolute;inset:0;z-index:60;background:var(--pbg);color:var(--pink);display:flex;align-items:center;justify-content:center;gap:28px;font:800 32px/1.1 var(--cond)}.giro i{width:52px;height:88px;border:5px solid;border-radius:14px;animation:giro 2.4s ease-in-out infinite}@keyframes giro{0%,25%{transform:rotate(90deg)}60%,100%{transform:rotate(0)}}

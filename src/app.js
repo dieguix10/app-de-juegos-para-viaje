@@ -191,17 +191,20 @@ export function play(g, { resume = null } = {}) {
   const V = h('div.play', { data: { game: g.id } }, h('div.bar', null, h('button', { 'aria-label': 'Salir', html: icon('back'), onclick: () => (over || saves || api.time() < 6) ? quit() : pauseMenu(true) }), hud, h('button', { 'aria-label': 'Pausa', html: icon('pause'), onclick: () => pauseMenu() })), area, tools);
   const flush = () => { if (!paused) { used += (performance.now() - t0) / 1000; } t0 = performance.now(); };
   const setPause = p => { if (p === paused) return; flush(); paused = p; p ? inst?.pause?.() : inst?.resume?.(); };
-  const kill = () => { if (!V.isConnected && !current) return; flush(); st.time += used; used = 0; st.last = Date.now(); saveGame(g.id); inst?.destroy?.(); clearInterval(tick); timers.forEach(clearTimeout); timers.clear(); document.removeEventListener('visibilitychange', vis); current = null; };
+  const kill = () => { if (!V.isConnected && !current) return; flush(); st.time += used; used = 0; st.last = Date.now(); saveGame(g.id); inst?.destroy?.(); clearInterval(tick); timers.forEach(clearTimeout); timers.clear(); document.removeEventListener('visibilitychange', vis); mq.removeEventListener('change', giro); current = null; };
   const quit = () => { kill(); ficha(g, true); };
   const again = () => { kill(); putSave(g.id, null); play(g); };
   const vis = () => { if (document.hidden) { api.onhide?.(); if (!over && !menu) pauseMenu(); } };
   document.addEventListener('visibilitychange', vis);
+  const mq = matchMedia('(orientation:landscape) and (max-height:480px) and (pointer:coarse)'); let gi = null;
+  const giro = () => { if (mq.matches && !gi) { V.append(gi = h('div.giro', null, h('i'), 'Gira el móvil')); setPause(true); } else if (!mq.matches && gi) { gi.remove(); gi = null; if (!menu) setPause(false); } };
+  mq.addEventListener('change', giro);
   function pauseMenu(leaving) {
-    if (menu) return; setPause(true); const close = () => { menu?.remove(); menu = null; setPause(false); };
+    if (menu) return; setPause(true); const close = () => { menu?.remove(); menu = null; if (!gi) setPause(false); };
     const snd = h('button.btn.alt.sm', { onclick: () => { app.sound = !app.sound; saveApp(); lab(); sfx.ok(); } }), lab = () => { snd.innerHTML = icon(app.sound ? 'sound' : 'mute') + (app.sound ? 'Con sonido' : 'Sin sonido'); }; lab();
     menu = sheet([h('h2', null, leaving ? '¿Dejas la partida?' : over ? g.n : 'En pausa'), h('p.sub', null, leaving ? 'Este juego no guarda partidas a medias.' : g.n + (g.lv && g.id !== 'panal' ? `, nivel ${api.level + 1}` : '')),
       !leaving && h('ul.how', { style: { marginTop: '16px', '--c': l.c } }, g.how.map(t => h('li', null, t))),
-      h('div.btns', null, h('button.btn', { onclick: close }, over ? 'Volver al tablero' : 'Seguir jugando'), h('div.two', null, h('button.btn.alt.sm', { onclick: () => { menu = null; again(); } }, 'Empezar de nuevo'), h('button.btn.alt.sm', { onclick: () => { menu = null; quit(); } }, 'Salir')), snd)], { close: () => { menu = null; setPause(false); }, host: V });
+      h('div.btns', null, h('button.btn', { onclick: close }, over ? 'Volver al tablero' : 'Seguir jugando'), h('div.two', null, h('button.btn.alt.sm', { onclick: () => { menu = null; again(); } }, 'Empezar de nuevo'), h('button.btn.alt.sm', { onclick: () => { menu = null; quit(); } }, 'Salir')), snd)], { close: () => { menu = null; if (!gi) setPause(false); }, host: V });
   }
   const api = {
     g, root: area, el: V, opts: { ...st.opts }, level: clamp(st.level, 0, (g.lv || 1) - 1), st, h, sfx, vib, icon, resume, sound: sfx,
@@ -244,7 +247,7 @@ export function play(g, { resume = null } = {}) {
   }
   tools.classList.add('notools'); const me = current = { kill, api, get inst() { return inst; } };
   if (resume?.opts) api.opts = { ...api.opts, ...resume.opts }; if (resume?.lv != null) api.level = resume.lv;
-  root.replaceChildren(V); inst = RUN[g.id](api) || null; if (inst?.clock !== false && g.rec === 'time') api.clock();
+  root.replaceChildren(V); inst = RUN[g.id](api) || null; if (inst?.clock !== false && g.rec === 'time') api.clock(); giro();
 }
 
 /* ── arranque ── */
