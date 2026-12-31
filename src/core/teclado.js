@@ -1,5 +1,5 @@
 // Teclado español en pantalla, también atiende al teclado físico.
-import { icon } from '../art.js';
+import { icon } from '../icons.js';
 const F = ['qwertyuiop', 'asdfghjklñ', 'zxcvbnm'];
 export function teclado(api, on, { enter = 'OK' } = {}) {
   const { h } = api, K = {}, hit = k => { if (api.paused || api.over) return; api.sfx.tap(); api.vib(5); on(k); };

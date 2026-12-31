@@ -1,17 +1,17 @@
-# Ventanilla
+# Recreo
 
-50 juegos para el viaje. Se instala en el iPhone desde Safari y funciona sin conexión.
+50 juegos en una sola app. Gratis, sin anuncios, sin cuentas y sin conexión.
 
 **Abrir:** https://dieguix10.github.io/app-de-juegos-para-viaje/
 
 ## Instalar en el iPhone
 
 1. Abre el enlace en Safari, con internet.
-2. En la pestaña Ajustes, espera a ver «Lista sin conexión».
+2. En la pestaña Perfil, espera a ver «Lista sin conexión».
 3. Toca Compartir y luego «Añadir a pantalla de inicio».
-4. Ábrela una vez desde el icono antes de salir. A partir de ahí funciona en modo avión.
+4. Ábrela una vez desde el icono con internet. A partir de ahí funciona también en modo avión.
 
-Necesita iOS 16 o posterior.
+Necesita iOS 16.2 o posterior.
 
 ## Los juegos
 
@@ -22,7 +22,7 @@ Necesita iOS 16 o posterior.
 - **Cartas**: Solitario, Carta blanca, Araña, Brisca, Escoba.
 - **Mesa**: Ajedrez, Damas, Cuatro en raya, Reversi, Hundir la flota, Dominó, Parchís, Cinco dados, Hockey de aire.
 
-Cada juego tiene tres sellos para el pasaporte, y cada día salen tres retos. Todo se guarda en el propio dispositivo: sin cuentas, sin anuncios y sin servidor.
+Cada juego tiene tres estrellas y cada día salen tres retos. Todo se guarda en el propio dispositivo.
 
 ## Desarrollo
 
@@ -31,17 +31,20 @@ npm install
 npm run dev     # compila en dist/ y lo sirve en local
 ```
 
-- `src/catalog.js`: lista de juegos, reglas, opciones y sellos.
+- `src/catalog.js`: lista de juegos, reglas, opciones y estrellas.
+- `src/pantallas.js`, `src/partida.js`: portada, listas, ficha y la pantalla de juego.
+- `src/paleta.js`: los colores de fondo de cada juego.
 - `src/games/`: un archivo por juego.
-- `src/core/`: portada, motor de lienzo, sonido, cartas y tableros.
+- `src/core/`: motor de lienzo, figuras, sonido, cartas y tableros.
 - `src/motor/`: rivales de ajedrez, damas, reversi y cuatro en raya, en un hilo aparte.
 - `src/data/`: niveles y palabras, creados con los guiones de `tools/`.
+- `src/img/`: portadas y figuras en 3D, creadas con los guiones de `tools/blender/`.
 
 Cada cambio en `main` se compila y se publica solo en la rama `gh-pages`.
 
 ## Créditos
 
-- Tipografía [Barlow](https://github.com/jpt/barlow), licencia OFL.
+- Tipografía [Gabarito](https://github.com/naipefoundry/gabarito), licencia OFL.
 - Banderas de [country-flag-icons](https://gitlab.com/catamphetamine/country-flag-icons), licencia MIT.
 - Diccionario de [an-array-of-spanish-words](https://github.com/words/an-array-of-spanish-words), licencia MIT.
 - Frecuencias de [FrequencyWords](https://github.com/hermitdave/FrequencyWords), CC BY-SA 4.0.

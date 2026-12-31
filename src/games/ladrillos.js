@@ -1,16 +1,16 @@
-import { stage, rr, circ, txt } from '../core/engine.js';
+import { stage, rr, circ, txt, glow, sombra, vgrad, cartel, mez } from '../core/engine.js';
 import { clamp, rnd, pick, TAU } from '../core/util.js';
-const C = { a: ['#F0483A', '#B8241A'], b: ['#FFC629', '#D99100'], c: ['#fff', '#CFC9DA'], d: ['#4FB4FF', '#1C78CC'], e: ['#2BC384', '#0F8A57'], f: ['#F76FA8', '#C92C72'], g: ['#9B6BE8', '#6334B0'], X: ['#8A8FA6', '#5B6078'] };
+const C = { a: '#FF3D3A', b: '#FFBF1A', c: '#FFFFFF', d: '#38A6FF', e: '#1FC77C', f: '#FF6FB5', g: '#9B5BFF', X: '#7A819C' };
 const LV = [
   ['aaaaaaaaa', 'bbbbbbbbb', 'ccccccccc', 'ddddddddd'], ['...aaa...', '..abbba..', '.abbcbba.', 'abbcccbba', '.abbcbba.', '..abbba..', '...aaa...'],
   ['d.d.d.d.d', '.e.e.e.e.', 'd.d.d.d.d', '.e.e.e.e.', 'd.d.d.d.d', '.f.f.f.f.'], ['ggggggggg', 'g.......g', 'g.bbbbb.g', 'g.bXXXb.g', 'g.bbbbb.g', 'g.......g', 'ggg...ggg'],
   ['.aa...aa.', 'aaaa.aaaa', 'aaaaaaaaa', 'aafaaafaa', '.aaaaaaa.', '..aaaaa..', '...aaa...', '....a....'], ['eeeXeXeee', 'ddd.d.ddd', 'ccc.c.ccc', 'bbb.b.bbb', 'aaa.a.aaa', 'X.X...X.X'],
   ['..ddddd..', '.dcddcdd.', 'ddddddddd', '.fffffff.', '..f.f.f..', '.b..b..b.'], ['abcdefgab', 'bcdefgabc', 'cdXfgXbcd', 'defgabcde', 'efXabXdef', 'fgabcdefg'],
 ];
-const PW = { M: ['#E8392B', '×3'], L: ['#1467E0', '↔'], R: ['#D6327A', '⇡'], S: ['#0B8A53', '…'], V: ['#FFC629', '+1'] };
+const PW = { M: ['#FF3D5E', '×3'], L: ['#2F7BFF', '↔'], R: ['#FF4FA0', '⇡'], S: ['#12B76A', '…'], V: ['#FFC21A', '+1'] };
 export default api => {
   let lvl = 0, bricks, balls, caps, shots, px = 180, pw = 66, lives = 3, score = 0, stuck, wide = 0, laser = 0, slow = 0, lt = 0, dead = false, combo = 0, T = 34, PY;
-  api.theme('#2A1B55', '#fff'); const hud = () => api.hud({ Puntos: score, Nivel: lvl + 1, Vidas: lives });
+  const hud = () => api.hud({ Puntos: score, Nivel: lvl + 1, Vidas: lives });
   const speed = () => (255 + Math.min(lvl, 14) * 13) * (slow > 0 ? .68 : 1);
   function build() { const m = LV[lvl % LV.length], hp2 = lvl >= LV.length; bricks = []; m.forEach((r, y) => [...r].forEach((k, x) => { if (k !== '.') bricks.push({ x: 9 + x * 38, y: T + y * 19, w: 36, h: 17, k, hp: k === 'X' ? 1e9 : hp2 && (x + y) % 2 ? 2 : 1, hit: 0 }); })); caps = []; shots = []; reset(); }
   function reset() { balls = [{ x: px, y: 0, vx: 0, vy: 0 }]; stuck = true; wide = laser = slow = 0; combo = 0; }
@@ -42,13 +42,14 @@ export default api => {
       const n = balls.length; balls = balls.filter(b => b.y < S.H + 12); if (n && !balls.length && !S.next) { lives--; hud(); S.shake(9); api.sfx.bad(); api.vib(40); if (lives <= 0) { dead = true; api.end({ score, kv: [['nivel', lvl + 1]] }); } else reset(); }
     },
     draw(c, S) {
-      c.fillStyle = '#2A1B55'; c.fillRect(-12, -12, 390, S.H + 24); c.fillStyle = '#32215F'; for (let y = 0; y < S.H; y += 40) for (let x = (y / 40 % 2) * 40; x < 360; x += 80) c.fillRect(x, y, 40, 40);
-      for (const b of bricks) { const [f, d] = C[b.k]; c.fillStyle = d; rr(c, b.x, b.y, b.w, b.h, 4); c.fill(); c.fillStyle = b.hit > 0 ? '#fff' : f; rr(c, b.x, b.y, b.w, b.h - 4, 4); c.fill(); if (b.hp === 2) { c.fillStyle = d; rr(c, b.x + 6, b.y + 5, b.w - 12, 3, 1.500); c.fill(); } if (b.k === 'X') { c.fillStyle = '#5B6078'; circ(c, b.x + 5, b.y + 6, 1.600); c.fill(); circ(c, b.x + b.w - 5, b.y + 6, 1.600); c.fill(); } }
-      for (const k of caps) { c.fillStyle = PW[k.k][0]; rr(c, k.x - 16, k.y - 9, 32, 18, 9); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke(); txt(c, PW[k.k][1], k.x, k.y + .5, 15, k.k === 'V' ? '#17151C' : '#fff'); }
-      c.fillStyle = '#FF7AB2'; for (const s of shots) { rr(c, s.x - 1.500, s.y, 3, 13, 1.500); c.fill(); }
-      c.fillStyle = '#0005'; rr(c, px - pw / 2, PY + 4, pw, 13, 6.500); c.fill(); c.fillStyle = laser > 0 ? '#F76FA8' : '#FFC629'; rr(c, px - pw / 2, PY, pw, 13, 6.500); c.fill(); c.fillStyle = '#fff8'; rr(c, px - pw / 2 + 8, PY + 2.500, pw - 16, 3, 1.500); c.fill();
-      for (const b of balls) { if (!stuck) for (let i = 1; i < 5; i++) { c.globalAlpha = .16 - i * .03; c.fillStyle = '#fff'; circ(c, b.x - b.vx * .008 * i, b.y - b.vy * .008 * i, 6 - i * .7); c.fill(); } c.globalAlpha = 1; c.fillStyle = '#fff'; circ(c, b.x, b.y, 6.500); c.fill(); }
-      if (stuck && !dead) txt(c, 'Toca para lanzar', 180, PY - 60, 24, '#fff');
+      const sp = api.sp, sem = (c, n, x, y, w, h) => { const f = sp?.f[n]; if (f) c.drawImage(sp.img, f[0], f[1], f[2], f[3], x - w / 2, y - h / 2, w, h); }; glow(c, 60, S.H * .3, 280, '#ff7a5c', .5); glow(c, 320, S.H * .75, 260, '#7a3dff', .45);
+      for (const b of bricks) { c.fillStyle = '#2a083033'; rr(c, b.x + 3, b.y + 6, b.w, b.h, 6); c.fill(); }
+      for (const b of bricks) { const X = b.x + b.w / 2, Y = b.y + b.h / 2; sem(c, 'l' + b.k, X, Y, b.w * 1.035, b.h * 1.09); if (b.hp === 2) { c.fillStyle = '#ffffffd0'; for (const q of [-.28, 0, .28]) { circ(c, X + q * b.w, Y, 2.300); c.fill(); } } if (b.hit > 0) { c.globalAlpha = .75; c.fillStyle = '#fff'; rr(c, b.x, b.y, b.w, b.h, 6); c.fill(); c.globalAlpha = 1; } }
+      for (const k of caps) { const [f, t] = PW[k.k]; glow(c, k.x, k.y, 28, f, .7); c.fillStyle = mez(f, '#2a0830', .3); rr(c, k.x - 18, k.y - 9, 36, 21, 10.5); c.fill(); c.fillStyle = vgrad(c, k.y - 10, k.y + 9, mez(f, '#ffffff', .35), f); rr(c, k.x - 18, k.y - 10, 36, 19, 9.5); c.fill(); txt(c, t, k.x, k.y, 16, k.k === 'V' ? '#1B1730' : '#fff'); }
+      for (const s of shots) { glow(c, s.x, s.y + 6, 13, '#ff4fa0', .9, 20); c.fillStyle = '#FFE3F1'; rr(c, s.x - 2, s.y, 4, 14, 2); c.fill(); }
+      sombra(c, px + 2, PY + 17, pw * .58, 10, .5); if (laser > 0) glow(c, px, PY + 6, pw * .7, '#ff4fa0', .5, 30); sem(c, laser > 0 ? 'palal' : 'pala', px, PY + 6.5, pw * 1.04, 21);
+      for (const b of balls) { if (!stuck) for (let i = 1; i < 6; i++) { c.globalAlpha = .26 - i * .04; c.fillStyle = '#FFE9C7'; circ(c, b.x - b.vx * .008 * i, b.y - b.vy * .008 * i, 7 - i * .8); c.fill(); } c.globalAlpha = 1; glow(c, b.x, b.y, 18, '#ffffff', .5); sp?.draw(c, 'bola', b.x, b.y, 15.5); }
+      if (stuck && !dead) cartel(c, 'Toca para lanzar', 180, PY - 60);
     },
   });
   build(); hud(); void TAU; S.bot = () => { if (stuck) launch(); const b = balls.filter(b => b.vy > 0).sort((a, b) => b.y - a.y)[0]; if (b) px = clamp(b.x + rnd(-20, 20), pw / 2, 360 - pw / 2); }; return S.start();

@@ -1,12 +1,12 @@
-// Los 50 juegos. l: línea · t: r(ápido) m(edio) c(on calma) · o: opciones · s: sellos del pasaporte
-// Sellos: p:N puntos · l:N niveles · L todos los niveles · w:N victorias · d:i ganar en la dificultad i · t:S menos de S segundos
+// Los 50 juegos. l: categoría · t: r(ápido) m(edio) c(on calma) · o: opciones · s: las tres estrellas
+// Estrellas: p:N puntos · l:N niveles · L todos los niveles · w:N victorias · d:i ganar en la dificultad i · t:S menos de S segundos
 export const LINES = [
-  { id: 'arcade', n: 'Arcade', c: '#E8392B', d: 'Reflejos y buena mano' },
-  { id: 'puzle', n: 'Puzles', c: '#1467E0', d: 'Encajar, ordenar, despejar' },
-  { id: 'logica', n: 'Lógica', c: '#7B3FC4', d: 'Números y deducción' },
-  { id: 'palabras', n: 'Palabras', c: '#E58A00', d: 'Letras, pistas y banderas' },
-  { id: 'cartas', n: 'Cartas', c: '#0B8A53', d: 'Baraja española y francesa' },
-  { id: 'mesa', n: 'Mesa', c: '#D6327A', d: 'Contra la máquina o entre dos' },
+  { id: 'arcade', n: 'Arcade', c: '#FF3B5C', d: 'Reflejos y buena mano' },
+  { id: 'puzle', n: 'Puzles', c: '#2F6BFF', d: 'Encajar, ordenar, despejar' },
+  { id: 'logica', n: 'Lógica', c: '#8B45FF', d: 'Números y deducción' },
+  { id: 'palabras', n: 'Palabras', c: '#FF9500', d: 'Letras, pistas y banderas' },
+  { id: 'cartas', n: 'Cartas', c: '#10B25F', d: 'Baraja española y francesa' },
+  { id: 'mesa', n: 'Mesa', c: '#F0359A', d: 'Contra la máquina o entre dos' },
 ];
 const RIVAL = ['modo', 'Rival', ['La máquina', 'Dos jugadores'], 0], DIF = ['dif', 'Nivel', ['Fácil', 'Medio', 'Difícil'], 0];
 const G = [
@@ -20,7 +20,7 @@ const G = [
   ['invasores', 'Invasores', 'arcade', 'm', 'Defiende la estación de oleadas de naves.', ['Arrastra para mover la nave; dispara sola.', 'Los escudos aguantan, pero se gastan.', 'Coge las mejoras que sueltan las naves: doble cañón, escudo y bomba.'], { u: 'puntos', s: ['p:2000', 'p:8000', 'p:20000'] }],
   ['comepuntos', 'Comepuntos', 'arcade', 'm', 'Limpia el laberinto con cuatro fantasmas detrás.', ['Desliza para girar. El giro se guarda hasta el próximo cruce.', 'Los puntos grandes asustan a los fantasmas: cómetelos mientras estén azules.', 'La fruta del centro da puntos extra.'], { u: 'puntos', s: ['p:3000', 'p:12000', 'p:30000'] }],
   ['corte', 'Macedonia', 'arcade', 'r', 'Corta la fruta al vuelo y esquiva las bombas.', ['Desliza el dedo a través de la fruta.', 'Cortar tres o más de un solo trazo da puntos extra.', 'En Clásico, tres frutas perdidas o una bomba terminan la partida.'], { u: 'frutas', o: [['modo', 'Modo', ['Clásico', '60 segundos'], 0]], s: ['p:40', 'p:100', 'p:200'] }],
-  ['pinball', 'Pinball', 'arcade', 'm', 'Una mesa alpina con túnel, setas y multiplicador.', ['Toca la mitad izquierda o la derecha para mover cada palanca.', 'Tira del lanzador hacia abajo y suelta para sacar la bola.', 'Enciende las tres letras de VIA para subir el multiplicador.'], { u: 'puntos', s: ['p:10000', 'p:50000', 'p:150000'] }],
+  ['pinball', 'Pinball', 'arcade', 'm', 'Setas, túnel, multiplicador y mucho rebote.', ['Toca la mitad izquierda o la derecha para mover cada palanca.', 'Tira del lanzador hacia abajo y suelta para sacar la bola.', 'Enciende las tres letras de OLÉ para subir el multiplicador.'], { u: 'puntos', s: ['p:10000', 'p:50000', 'p:150000'] }],
   ['burbujas', 'Burbujas', 'arcade', 'm', 'Apunta, junta tres del mismo color y hazlas caer.', ['Arrastra para apuntar y suelta para disparar.', 'Tres o más iguales explotan, y lo que cuelga se cae.', 'Toca la burbuja pequeña para cambiarla por la siguiente.'], { lv: 60, s: ['l:5', 'l:20', 'L'] }],
   ['minigolf', 'Minigolf', 'arcade', 'm', 'Dos recorridos de nueve hoyos con arena, agua y molinos.', ['Pon el dedo en cualquier sitio, tira hacia atrás y suelta.', 'Cuanto más estires, más fuerte sale la bola.', 'La arena frena, el agua devuelve la bola y cuesta un golpe.'], { u: 'golpes', rec: 'min', o: [['dif', 'Recorrido', ['Jardín', 'Costa'], 0]], s: ['f:g1', 'f:g2', 'f:g3'] }],
 
@@ -29,7 +29,7 @@ const G = [
   ['encaje', 'Encaje', 'puzle', 'm', 'Coloca bloques y vacía filas, columnas y cuadros.', ['Arrastra las tres piezas al tablero.', 'Llena una fila, una columna o un cuadro de 3 × 3 para vaciarlo.', 'Termina cuando no cabe ninguna pieza.'], { u: 'puntos', s: ['p:500', 'p:1500', 'p:4000'] }],
   ['frascos', 'Frascos', 'puzle', 'm', 'Ordena los líquidos para que cada frasco sea de un color.', ['Toca un frasco y luego otro para verter.', 'Solo puedes verter sobre el mismo color o en un frasco vacío.', 'Si te atascas, añade un frasco de ayuda.'], { lv: 100, s: ['l:5', 'l:30', 'L'] }],
   ['cables', 'Cables', 'puzle', 'm', 'Une cada pareja sin que se crucen los cables.', ['Arrastra desde un punto hasta el otro del mismo color.', 'Hay que ocupar todas las casillas.', 'Si cruzas un cable, se corta.'], { lv: 90, s: ['l:5', 'l:30', 'L'] }],
-  ['almacen', 'Almacén', 'puzle', 'c', 'Empuja las maletas a su sitio sin arrinconarlas.', ['Desliza para andar; sigue arrastrando para dar más pasos.', 'Solo puedes empujar, nunca tirar.', 'Deshacer no tiene límite.'], { lv: 50, s: ['l:5', 'l:20', 'L'] }],
+  ['almacen', 'Almacén', 'puzle', 'c', 'Empuja las cajas a su sitio sin arrinconarlas.', ['Desliza para andar; sigue arrastrando para dar más pasos.', 'Solo puedes empujar, nunca tirar.', 'Deshacer no tiene límite.'], { lv: 50, s: ['l:5', 'l:20', 'L'] }],
   ['atasco', 'Atasco', 'puzle', 'm', 'Saca el coche rojo del aparcamiento.', ['Arrastra los vehículos: solo avanzan o retroceden.', 'Haz hueco hasta que el coche rojo llegue a la salida.', 'Cada nivel indica el mínimo de movimientos posible.'], { lv: 60, s: ['l:5', 'l:25', 'L'] }],
   ['trazo', 'Un trazo', 'puzle', 'r', 'Recorre todas las casillas sin levantar el dedo.', ['Empieza en el punto y arrastra.', 'Pasa por cada casilla una sola vez.', 'Vuelve atrás por el trazo para corregir.'], { lv: 80, s: ['l:10', 'l:35', 'L'] }],
   ['planetas', 'Planetas', 'puzle', 'm', 'Suelta planetas: dos iguales se funden en uno mayor.', ['Arrastra para elegir dónde cae y suelta.', 'Dos planetas iguales que se tocan forman el siguiente.', 'Si rebosan la línea durante dos segundos, se acaba.'], { u: 'puntos', s: ['p:800', 'p:2000', 'f:sol'] }],
@@ -40,10 +40,10 @@ const G = [
   ['binario', 'Sol y luna', 'logica', 'm', 'Mitad soles, mitad lunas, nunca tres seguidos.', ['Toca para cambiar entre sol, luna y vacío.', 'En cada fila y columna hay tantos soles como lunas.', 'No puede haber tres iguales seguidos ni dos filas o columnas idénticas.'], { lv: 60, s: ['l:5', 'l:25', 'L'] }],
   ['reinas', 'Reinas', 'logica', 'm', 'Una reina por fila, columna y color.', ['Un toque marca una cruz; otro, pone la reina.', 'Una sola reina en cada fila, columna y zona de color.', 'Dos reinas no pueden tocarse, ni en diagonal.'], { lv: 60, s: ['l:5', 'l:25', 'L'] }],
   ['puentes', 'Puentes', 'logica', 'c', 'Conecta todas las islas con sus puentes justos.', ['Desliza de una isla a otra para tender un puente; repite para hacerlo doble.', 'El número dice cuántos puentes salen de cada isla.', 'No se cruzan y todas las islas quedan unidas.'], { lv: 60, s: ['l:5', 'l:25', 'L'] }],
-  ['codigo', 'Código', 'logica', 'r', 'Descubre la combinación secreta de colores.', ['Coloca los colores y comprueba.', 'Punto negro: color y sitio correctos. Punto blanco: color correcto en otro sitio.'], { u: 'intentos', rec: 'min', o: [['dif', 'Clave', ['4 de 6 colores', '5 de 8 colores'], 0]], s: ['w:1', 'f:cinco', 'd:1'] }],
+  ['codigo', 'Código', 'logica', 'r', 'Descubre la combinación secreta de colores.', ['Coloca los colores y comprueba.', 'Punto amarillo: color y sitio correctos. Punto blanco: color correcto en otro sitio.'], { u: 'intentos', rec: 'min', o: [['dif', 'Clave', ['4 de 6 colores', '5 de 8 colores'], 0]], s: ['w:1', 'f:cinco', 'd:1'] }],
 
-  ['cinco', 'Cinco letras', 'palabras', 'r', 'Una palabra oculta y seis intentos.', ['Escribe una palabra de cinco letras.', 'Verde: letra en su sitio. Amarillo: está, pero en otro lugar.', 'La del día es la misma para todos; en Libre juegas cuanto quieras.'], { u: 'intentos', rec: 'min', o: [['modo', 'Partida', ['La del día', 'Libre'], 1]], s: ['w:1', 'w:15', 'f:tres'] }],
-  ['globo', 'El globo', 'palabras', 'r', 'Adivina la palabra antes de que el globo se quede sin lastre.', ['Elige letras. Cada fallo suelta un globo.', 'Con seis fallos, el viajero cae al agua.'], { u: 'seguidas', o: [['tema', 'Tema', ['Todo', 'Ciudades', 'Animales', 'Cocina', 'Refranes'], 0]], s: ['w:1', 'p:5', 'p:12'] }],
+  ['cinco', 'Cinco letras', 'palabras', 'r', 'Una palabra oculta y seis intentos.', ['Escribe una palabra de cinco letras.', 'Verde: letra en su sitio. Naranja: está, pero en otro lugar.', 'La del día es la misma para todos; en Libre juegas cuanto quieras.'], { u: 'intentos', rec: 'min', o: [['modo', 'Partida', ['La del día', 'Libre'], 1]], s: ['w:1', 'w:15', 'f:tres'] }],
+  ['globo', 'El globo', 'palabras', 'r', 'Adivina la palabra antes de que el globo se quede sin lastre.', ['Elige letras. Cada fallo suelta un globo.', 'Con seis fallos, el globo cae al agua.'], { u: 'seguidas', o: [['tema', 'Tema', ['Todo', 'Ciudades', 'Animales', 'Cocina', 'Refranes'], 0]], s: ['w:1', 'p:5', 'p:12'] }],
   ['sopa', 'Sopa de letras', 'palabras', 'm', 'Encuentra las palabras escondidas.', ['Arrastra desde la primera letra hasta la última.', 'Van en horizontal, vertical y diagonal; en Difícil, también al revés.'], { rec: 'time', o: [DIF], s: ['w:1', 'd:1', 'd:2'] }],
   ['panal', 'Panal', 'palabras', 'c', 'Siete letras y todas las palabras que puedas.', ['Forma palabras de cuatro letras o más.', 'La letra del centro es obligatoria. Puedes repetir letras.', 'Usar las siete letras en una palabra da 7 puntos extra.'], { u: 'puntos', lv: 120, s: ['p:20', 'p:60', 'f:genio'] }],
   ['rosco', 'De la A a la Z', 'palabras', 'm', 'Una definición por letra y el reloj corriendo.', ['Lee la pista y escribe la palabra.', 'Si dudas, pasa: volverá en la siguiente vuelta.', 'Las tildes no importan.'], { u: 'aciertos', o: [['dif', 'Tiempo', ['5 minutos', '3 minutos', 'Sin reloj'], 0]], s: ['p:10', 'p:18', 'p:24'] }],
@@ -76,7 +76,7 @@ const F = {
   sol: ['Forma un Sol', r => r.sol], cinco: ['Acierta en 5 intentos o menos', r => r.win && r.score <= 5], tres: ['Acierta en 3 intentos o menos', r => r.win && r.score <= 3],
   genio: ['Llega a rango Genio', r => r.genio], capote: ['Gana con más de 90 puntos', r => r.win && r.score > 90], limpio: ['Gana sin que te coman ninguna', r => r.win && r.limpio],
 };
-/** Devuelve [texto, función(resultado, estadísticas)] para el sello i del juego */
+/** Devuelve [texto, función(resultado, estadísticas)] para la estrella i del juego */
 export function goal(g, i) {
   const s = g.s[i], [k, v] = s.split(':'), n = +v, num = n >= 10000 ? n / 1000 + ' 000' : n;
   switch (k) {

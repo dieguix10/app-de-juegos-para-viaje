@@ -1,7 +1,7 @@
 {
-  "name": "ventanilla",
-  "version": "1.0.0",
-  "description": "50 juegos para el viaje, sin conexión",
+  "name": "recreo",
+  "version": "2.0.0",
+  "description": "50 juegos en una sola app, sin conexión",
   "scripts": {
     "build": "node build.mjs",
     "dev": "node build.mjs && npx http-server dist -c-1"
