@@ -37,7 +37,7 @@ npm run dev     # compila en dist/ y lo sirve en local
 - `src/motor/`: rivales de ajedrez, damas, reversi y cuatro en raya, en un hilo aparte.
 - `src/data/`: niveles y palabras, creados con los guiones de `tools/`.
 
-La web publicada es el contenido de `dist/` en la rama `gh-pages`.
+Cada cambio en `main` se compila y se publica solo en la rama `gh-pages`.
 
 ## Créditos
 
