@@ -205,6 +205,7 @@ export function play(g, { resume = null } = {}) {
   }
   const api = {
     g, root: area, el: V, opts: { ...st.opts }, level: clamp(st.level, 0, (g.lv || 1) - 1), st, h, sfx, vib, icon, resume, sound: sfx,
+    dark: document.documentElement.classList.contains('dark'), pad(el) { el.classList.add('pad'); V.insertBefore(el, tools); return el; },
     toast: (t, ms) => toast(t, ms), sheet: (c, o) => sheet(c, { host: V, ...o }),
     best: () => st.best[Object.values(api.opts).join()] ?? 0,
     time: () => base + used + (paused || over ? 0 : (performance.now() - t0) / 1000),

@@ -141,3 +141,13 @@ input[type=range]{width:100%;accent-color:var(--red);height:34px}
 /* cosas comunes de los juegos con tablero */
 .msg{font:800 22px/1.15 var(--cond);text-align:center;min-height:1.2em;padding:0 12px}
 .hint{font-size:15px;opacity:.85;text-align:center;padding:0 16px}
+
+.pad{flex:none;width:100%;max-width:560px;margin:0 auto;padding:4px 10px 8px;display:grid;gap:6px;touch-action:manipulation}
+.pad button{height:52px;border-radius:13px;font:800 27px/1 var(--cond);background:color-mix(in srgb,currentColor 9%,transparent);display:grid;place-items:center;align-content:center}
+.pad button small{font:600 12px/1 Barlow;opacity:.7;margin-top:2px}
+.pad button:active{background:color-mix(in srgb,currentColor 24%,transparent)}
+.pad button.off{opacity:.25}
+.kb{display:grid;gap:6px;padding:4px 5px 8px}
+.kb div{display:flex;justify-content:center;gap:5px}
+.kb button{flex:1;max-width:44px;height:50px;border-radius:9px;font-size:22px;touch-action:manipulation}
+.kb button.w{flex:1.55;max-width:70px;font:700 15px Barlow}
