@@ -20,7 +20,7 @@ export function stage(api, o) {
   }
   const ro = new ResizeObserver(size); ro.observe(api.root); ro.observe(api.el); size();
 
-  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / k + S.x0, (e.clientY - r.top) / k + S.y0]; };
+  const pos = e => { const r = cv.getBoundingClientRect(), q = k * (r.width / cv.clientWidth || 1); return [(e.clientX - r.left) / q + S.x0, (e.clientY - r.top) / q + S.y0]; };
   const ptr = new Map();
   const down = e => { if (S.paused) return; e.preventDefault(); const [x, y] = pos(e); try { cv.setPointerCapture(e.pointerId); } catch { /* nada */ } ptr.set(e.pointerId, { x, y, sx: x, sy: y, t: performance.now(), sw: false }); S.wake(); o.down?.(x, y, e.pointerId); };
   const move = e => {

@@ -1,9 +1,10 @@
 import sys,os,json
 from PIL import Image
+from viva import viva
 src,out,js=sys.argv[1:4]; os.makedirs(out,exist_ok=True); F={}; T=0
 for g in sorted(os.listdir(src)):
     if g=='m': continue
-    I=[(f[:-4],Image.open(f'{src}/{g}/{f}').convert('RGBA')) for f in sorted(os.listdir(f'{src}/{g}'))]; I.sort(key=lambda q:(-q[1].height,q[0])); A=sum((i.width+4)*(i.height+4) for _,i in I); W=max(int(A**.5*1.08),max(i.width for _,i in I)+4); W=(W+7)//8*8
+    I=[(f[:-4],viva(Image.open(f'{src}/{g}/{f}').convert('RGBA'),1.25 if g=='ajedrez' else 1.55)) for f in sorted(os.listdir(f'{src}/{g}'))]; I.sort(key=lambda q:(-q[1].height,q[0])); A=sum((i.width+4)*(i.height+4) for _,i in I); W=max(int(A**.5*1.08),max(i.width for _,i in I)+4); W=(W+7)//8*8
     x=y=2; h=0; R={}
     for n,i in I:
         if x+i.width+2>W: x=2; y+=h+4; h=0

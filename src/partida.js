@@ -10,6 +10,7 @@ import { ficha } from './pantallas.js';
 import { cargar } from './core/sprites.js';
 import RUN from './games/index.js';
 import PAL from './paleta.js';
+import { trama } from './core/trama.js';
 
 let current = null; export const actual = () => current;
 export function play(g, { resume = null } = {}) {
@@ -39,7 +40,7 @@ export function play(g, { resume = null } = {}) {
     toast: (t, ms) => toast(t, ms), sheet: (c, o) => sheet(c, { host: V, ...o }),
     best: () => st.best[Object.values(api.opts).join()] ?? 0,
     time: () => base + used + (paused || over ? 0 : (performance.now() - t0) / 1000),
-    hud(o) { for (const k in o) { let e = hudM.get(k); if (o[k] === null) { e?.remove(); hudM.delete(k); continue; } if (!e) { e = h('div', null, k, h('b')); hudM.set(k, e); hud.append(e); } const s = typeof o[k] === 'number' ? fmt(o[k]) : o[k]; if (e.lastChild.textContent !== s) e.lastChild.textContent = s; } },
+    hud(o) { for (const k in o) { let e = hudM.get(k); if (o[k] === null) { e?.remove(); hudM.delete(k); continue; } if (!e) { e = h('div', null, k, h('b')); hudM.set(k, e); hud.append(e); } const s = typeof o[k] === 'number' ? fmt(o[k]) : o[k]; const b = e.lastChild; if (b.textContent !== s) { const antes = b.textContent; b.textContent = s; if (antes && k !== 'Tiempo' && k !== 'Quedan' || antes && k === 'Quedan' && !s.includes(':')) b.animate?.([{ transform: 'scale(1.32)' }, { transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,1.5,.4,1)' }); } } },
     clock() { const f = () => { if (!paused && !over) api.hud({ Tiempo: mmss(api.time()) }); }; f(); tick = setInterval(f, 250); },
     tools(list) { tools.replaceChildren(...list.map(b => { const e = h('button', { onclick: ev => { if (paused) return; sfx.tap(); b.on(ev); }, 'aria-label': b.label }, h('span', { html: icon(b.icon) }), h('span', null, b.label)); b.el = e; b.text = s => { e.lastChild.textContent = s; }; return e; })); tools.classList.remove('notools'); return list; },
     theme(bg, ink, bg2) { V.style.setProperty('--pbg', bg); V.style.setProperty('--pbg2', bg2 || bg); V.style.setProperty('--pink', ink); chrome(bg); },
@@ -78,7 +79,7 @@ export function play(g, { resume = null } = {}) {
   }
   tools.classList.add('notools'); const me = current = { kill, api, get inst() { return inst; } };
   if (resume?.opts) api.opts = { ...api.opts, ...resume.opts }; if (resume?.lv != null) api.level = resume.lv;
-  { const [a, b, k = '#fff'] = PAL[g.id]; api.theme(a, k, b); } root.replaceChildren(V); V.scrollTop = 0;
+  { const [a, b, k = '#fff'] = PAL[g.id]; api.theme(a, k, b); const t = trama(g.id, k !== '#fff'); if (t) V.prepend(h('div.trama', { style: { backgroundImage: t } })); else V.classList.add('libre'); } root.replaceChildren(V); V.scrollTop = 0;
   const arranca = () => { if (current !== me) return; t0 = performance.now(); inst = RUN[g.id](api) || null; if (inst?.clock !== false && g.rec === 'time') api.clock(); if (paused) inst?.pause?.(); giro(); };
   const sp = cargar(g.id); if (!sp || sp.lista) { api.sp = sp; arranca(); } else sp.carga.then(() => { api.sp = sp; arranca(); });
 }

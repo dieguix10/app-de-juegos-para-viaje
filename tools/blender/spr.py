@@ -231,8 +231,19 @@ def luna2():
     lunacara((0,0,0),1.1,-24)
 S('binario','luna',luna2,2.7,el=0,px=170)
 S('reinas','corona',lambda: corona((0,0,-.7),1,12),2.75,el=20,px=150)
-def islab(): cyl(0,0,-.2,1.0,.36,M('#ffe2a0',.7,coat=0),.14); cyl(0,0,.02,.84,.2,M('#3fd070',.5,coat=.1),.08)
-S('puentes','isla',islab,2.1,el=70,px=170); S('puentes','islaok',lambda: (cyl(0,0,-.2,1.0,.36,M('#ffe2a0',.7,coat=0),.14),cyl(0,0,.02,.84,.2,M('#2f8bff',.4,coat=.4),.08)),2.1,el=70,px=170); S('puentes','islano',lambda: (cyl(0,0,-.2,1.0,.36,M('#ffe2a0',.7,coat=0),.14),cyl(0,0,.02,.84,.2,M('#ff3d4a',.4,coat=.4),.08)),2.1,el=70,px=170)
+def _blob(r,k,n=48): return [(r*(1+.05*math.sin(3*t+k)+.035*math.sin(5*t+2*k))*math.cos(t),r*(1+.05*math.sin(3*t+k)+.035*math.sin(5*t+2*k))*math.sin(t)) for t in [2*math.pi*q/n for q in range(n)]]
+def _isla(c,c2,casa=0,palma=1):
+    def f():
+        shape(_blob(1.16,.4),.1,mat('#bff6ff',.2,coat=.4),(0,0,-.3),(0,0,0),.05,True)
+        shape(_blob(1.03,.4),.34,mat('#ffdf97',.75,coat=0),(0,0,-.16),(0,0,0),.14,True)
+        shape(_blob(.86,.4),.26,mat(c,.55,coat=.1),(0,0,.06),(0,0,0),.1,True)
+        if palma:
+            O=[tube([(0,0,0),(.05,0,.4),(-.02,0,.86)],.065,mat('#a5672f',.6))]+[shape([(0,-.05),(.28,-.13),(.62,0),(.28,.13),(0,.05)],.05,mat(c2 if i%2 else '#35c95f',.4),(-.02,0,.88),(0,24,i*51.4),.02,True) for i in range(7)]+[sph(.09*math.cos(i*2.1)-.02,.09*math.sin(i*2.1),.8,.07,mat('#7a4a26',.5)) for i in range(3)]
+            group(O,(.52,.42,.12),(0,0,20),.95)
+        if casa: group([box(0,0,.17,.42,.36,.34,mat('#ffffff',.4),.05),shape([(-.3,0),(.3,0),(0,.3)],.46,mat('#ff3d4a',.3,coat=.6),(0,0,.33),(90,0,0),.04),box(0,-.19,.12,.13,.03,.22,mat('#7a4a26',.5),.02)],(-.46,.42,.14),(0,0,14),.95)
+        [sph(x,y,.05,r,mat('#b9b4c6',.6),(1,1,.7)) for x,y,r in((-.92,-.32,.1),(-.8,-.5,.07),(.9,-.42,.08))]
+    return f
+S('puentes','isla',_isla('#36c766','#1fae4d'),2.72,el=48,px=230,z=.12); S('puentes','islaok',_isla('#8fdc3a','#1fae4d',1),2.72,el=48,px=230,z=.12); S('puentes','islano',_isla('#ff5a4a','#1fae4d'),2.72,el=48,px=230,z=.12)
 # globo
 def globo_s():
     ya=set(bpy.data.objects); import types
