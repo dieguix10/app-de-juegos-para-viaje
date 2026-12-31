@@ -1,0 +1,194 @@
+ES|España|Madrid|E|1
+PT|Portugal|Lisboa|E|1
+FR|Francia|París|E|1
+IT|Italia|Roma|E|1
+DE|Alemania|Berlín|E|1
+GB|Reino Unido|Londres|E|1
+IE|Irlanda|Dublín|E|1
+BE|Bélgica|Bruselas|E|1
+NL|Países Bajos|Ámsterdam|E|1
+LU|Luxemburgo|Luxemburgo|E|2
+CH|Suiza|Berna|E|1
+AT|Austria|Viena|E|1
+GR|Grecia|Atenas|E|1
+SE|Suecia|Estocolmo|E|1
+NO|Noruega|Oslo|E|1
+FI|Finlandia|Helsinki|E|1
+DK|Dinamarca|Copenhague|E|1
+IS|Islandia|Reikiavik|E|1
+PL|Polonia|Varsovia|E|1
+CZ|Chequia|Praga|E|1
+SK|Eslovaquia|Bratislava|E|2
+HU|Hungría|Budapest|E|1
+RO|Rumanía|Bucarest|E|1
+BG|Bulgaria|Sofía|E|2
+HR|Croacia|Zagreb|E|1
+SI|Eslovenia|Liubliana|E|2
+RS|Serbia|Belgrado|E|2
+BA|Bosnia y Herzegovina|Sarajevo|E|2
+ME|Montenegro|Podgorica|E|3
+MK|Macedonia del Norte|Skopie|E|3
+AL|Albania|Tirana|E|2
+EE|Estonia|Tallin|E|2
+LV|Letonia|Riga|E|2
+LT|Lituania|Vilna|E|2
+BY|Bielorrusia|Minsk|E|2
+UA|Ucrania|Kiev|E|1
+MD|Moldavia|Chisináu|E|3
+RU|Rusia|Moscú|E|1
+MT|Malta|La Valeta|E|2
+CY|Chipre|Nicosia|E|2
+AD|Andorra|Andorra la Vieja|E|1
+MC|Mónaco|Mónaco|E|2
+SM|San Marino|San Marino|E|3
+LI|Liechtenstein|Vaduz|E|3
+VA|Ciudad del Vaticano|Ciudad del Vaticano|E|2
+TR|Turquía|Ankara|A|1
+MX|México|Ciudad de México|N|1
+US|Estados Unidos|Washington D. C.|N|1
+CA|Canadá|Ottawa|N|1
+GT|Guatemala|Ciudad de Guatemala|N|2
+BZ|Belice|Belmopán|N|3
+SV|El Salvador|San Salvador|N|2
+HN|Honduras|Tegucigalpa|N|2
+NI|Nicaragua|Managua|N|2
+CR|Costa Rica|San José|N|1
+PA|Panamá|Ciudad de Panamá|N|1
+CU|Cuba|La Habana|N|1
+DO|República Dominicana|Santo Domingo|N|1
+HT|Haití|Puerto Príncipe|N|2
+JM|Jamaica|Kingston|N|1
+BS|Bahamas|Nasáu|N|3
+BB|Barbados|Bridgetown|N|3
+TT|Trinidad y Tobago|Puerto España|N|3
+DM|Dominica|Roseau|N|3
+LC|Santa Lucía|Castries|N|3
+GD|Granada|Saint George|N|3
+AG|Antigua y Barbuda|Saint John|N|3
+CO|Colombia|Bogotá|S|1
+VE|Venezuela|Caracas|S|1
+EC|Ecuador|Quito|S|1
+PE|Perú|Lima|S|1
+BO|Bolivia|Sucre|S|1
+CL|Chile|Santiago|S|1
+AR|Argentina|Buenos Aires|S|1
+UY|Uruguay|Montevideo|S|1
+PY|Paraguay|Asunción|S|1
+BR|Brasil|Brasilia|S|1
+GY|Guyana|Georgetown|S|3
+SR|Surinam|Paramaribo|S|3
+CN|China|Pekín|A|1
+JP|Japón|Tokio|A|1
+KR|Corea del Sur|Seúl|A|1
+KP|Corea del Norte|Pionyang|A|2
+MN|Mongolia|Ulán Bator|A|2
+IN|India|Nueva Delhi|A|1
+PK|Pakistán|Islamabad|A|2
+BD|Bangladés|Daca|A|2
+LK|Sri Lanka|Sri Jayawardenapura Kotte|A|2
+NP|Nepal|Katmandú|A|1
+BT|Bután|Timbu|A|3
+MV|Maldivas|Malé|A|2
+TH|Tailandia|Bangkok|A|1
+VN|Vietnam|Hanói|A|1
+KH|Camboya|Nom Pen|A|2
+LA|Laos|Vientián|A|2
+MM|Birmania|Naipyidó|A|3
+MY|Malasia|Kuala Lumpur|A|2
+SG|Singapur|Singapur|A|2
+ID|Indonesia|Yakarta|A|1
+PH|Filipinas|Manila|A|1
+BN|Brunéi|Bandar Seri Begawan|A|3
+IR|Irán|Teherán|A|2
+IQ|Irak|Bagdad|A|2
+SY|Siria|Damasco|A|2
+LB|Líbano|Beirut|A|2
+IL|Israel||A|1
+JO|Jordania|Amán|A|2
+SA|Arabia Saudí|Riad|A|1
+AE|Emiratos Árabes Unidos|Abu Dabi|A|2
+QA|Catar|Doha|A|2
+BH|Baréin|Manama|A|3
+KW|Kuwait|Kuwait|A|3
+OM|Omán|Mascate|A|3
+YE|Yemen|Saná|A|3
+AF|Afganistán|Kabul|A|2
+KZ|Kazajistán|Astaná|A|2
+UZ|Uzbekistán|Taskent|A|3
+KG|Kirguistán|Biskek|A|3
+TJ|Tayikistán|Dusambé|A|3
+TM|Turkmenistán|Asjabad|A|3
+GE|Georgia|Tiflis|A|2
+AM|Armenia|Ereván|A|2
+AZ|Azerbaiyán|Bakú|A|2
+MA|Marruecos|Rabat|F|1
+DZ|Argelia|Argel|F|1
+TN|Túnez|Túnez|F|1
+LY|Libia|Trípoli|F|2
+EG|Egipto|El Cairo|F|1
+SD|Sudán|Jartum|F|3
+SS|Sudán del Sur|Yuba|F|3
+ET|Etiopía|Adís Abeba|F|2
+ER|Eritrea|Asmara|F|3
+DJ|Yibuti|Yibuti|F|3
+SO|Somalia|Mogadiscio|F|2
+KE|Kenia|Nairobi|F|1
+UG|Uganda|Kampala|F|2
+TZ|Tanzania|Dodoma|F|2
+RW|Ruanda|Kigali|F|2
+BI|Burundi|Gitega|F|3
+CD|República Democrática del Congo|Kinsasa|F|2
+CG|Congo|Brazzaville|F|3
+GA|Gabón|Libreville|F|3
+GQ|Guinea Ecuatorial|Malabo|F|2
+CM|Camerún|Yaundé|F|2
+CF|República Centroafricana|Bangui|F|3
+TD|Chad|Yamena|F|3
+NE|Níger|Niamey|F|3
+NG|Nigeria|Abuya|F|2
+BJ|Benín|Porto Novo|F|3
+TG|Togo|Lomé|F|3
+GH|Ghana|Acra|F|2
+CI|Costa de Marfil|Yamusukro|F|2
+BF|Burkina Faso|Uagadugú|F|3
+ML|Malí|Bamako|F|2
+MR|Mauritania|Nuakchot|F|2
+SN|Senegal|Dakar|F|1
+GM|Gambia|Banjul|F|3
+GW|Guinea-Bisáu|Bisáu|F|3
+GN|Guinea|Conakri|F|3
+SL|Sierra Leona|Freetown|F|3
+LR|Liberia|Monrovia|F|3
+CV|Cabo Verde|Praia|F|2
+AO|Angola|Luanda|F|2
+ZM|Zambia|Lusaka|F|3
+ZW|Zimbabue|Harare|F|2
+MZ|Mozambique|Maputo|F|2
+MW|Malaui|Lilongüe|F|3
+BW|Botsuana|Gaborone|F|3
+NA|Namibia|Windhoek|F|2
+ZA|Sudáfrica|Pretoria|F|1
+LS|Lesoto|Maseru|F|3
+SZ|Esuatini|Mbabane|F|3
+MG|Madagascar|Antananarivo|F|2
+MU|Mauricio|Port Louis|F|3
+SC|Seychelles|Victoria|F|3
+KM|Comoras|Moroni|F|3
+AU|Australia|Canberra|O|1
+NZ|Nueva Zelanda|Wellington|O|1
+PG|Papúa Nueva Guinea|Puerto Moresby|O|3
+FJ|Fiyi|Suva|O|3
+WS|Samoa|Apia|O|3
+TO|Tonga|Nukualofa|O|3
+VU|Vanuatu|Port Vila|O|3
+SB|Islas Salomón|Honiara|O|3
+KI|Kiribati|Tarawa|O|3
+TV|Tuvalu|Funafuti|O|3
+NR|Nauru|Yaren|O|3
+PW|Palaos|Ngerulmud|O|3
+PS|Palestina||A|2
+KN|San Cristóbal y Nieves|Basseterre|N|3
+VC|San Vicente y las Granadinas|Kingstown|N|3
+FM|Micronesia|Palikir|O|3
+MH|Islas Marshall|Majuro|O|3
+ST|Santo Tomé y Príncipe|Santo Tomé|F|3

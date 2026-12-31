@@ -150,4 +150,5 @@ input[type=range]{width:100%;accent-color:var(--red);height:34px}
 .kb{display:grid;gap:6px;padding:4px 5px 8px}
 .kb div{display:flex;justify-content:center;gap:5px}
 .kb button{flex:1;max-width:44px;height:50px;border-radius:9px;font-size:22px;touch-action:manipulation}
+.play:has(.notools) .kb{padding-bottom:calc(8px + var(--sb))}
 .kb button.w{flex:1.55;max-width:70px;font:700 15px Barlow}
