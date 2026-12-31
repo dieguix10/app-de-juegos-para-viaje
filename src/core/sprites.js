@@ -1,6 +1,6 @@
 // Dibujos en 3D de cada juego: una lámina por juego (img/s/<id>.webp) con sus recortes en sprites.json.
 import F from '../sprites.json';
-const M = new Map(), OTRA = { burbujas: 'bolas', cables: 'bolas', trazo: 'bolas', codigo: 'bolas' }; // juegos que comparten lámina
+const M = new Map(), OTRA = { burbujas: 'bolas', cables: 'bolas', trazo: 'bolas', codigo: 'bolas', parejas: 'mahjong' }; // juegos que comparten lámina
 /** Devuelve la lámina del juego (o null si no tiene). `carga` se resuelve cuando se puede dibujar. */
 export function cargar(id) {
   id = OTRA[id] || id;

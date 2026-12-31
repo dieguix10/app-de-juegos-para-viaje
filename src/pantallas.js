@@ -7,6 +7,7 @@ import { icon } from './icons.js';
 import { root, reduced, theme, isDark, chrome, cov, cvars, pic, mascota, nStars, total, stars, go, toast, sheet, horas } from './ui.js';
 import { dailyList, streak } from './retos.js';
 import { play } from './partida.js';
+import { cargar } from './core/sprites.js';
 
 let tab = 'inicio', query = ''; const pos = {};
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -67,16 +68,24 @@ const anillo = (k, t, s = 52) => h('span.anillo', { style: { width: s + 'px', he
 export function home() {
   const amb = h('div.amb');
   pantalla('inicio', amb,
-    h('header.marca', null, mascota('hola', 46), h('h1', null, 'Recreo'), h('button.pastilla', { onclick: () => { sfx.tap(); perfil(); }, 'aria-label': `${total()} estrellas de 150` }, h('i', { html: icon('star', true) }), h('b', null, total()))),
+    h('header.marca', null, mascota('hola', 46), h('h1', null, 'Recreo'), h('button.pastilla', { onclick: () => { sfx.tap(); perfil(); }, 'aria-label': `${total()} estrellas de ${GAMES.length * 3}` }, h('i', { html: icon('star', true) }), h('b', null, total()))),
     carrusel(amb),
     h('div.wrap', null, isIOS && !standalone() && !app.seen.install && h('button.aviso', { onclick: installSheet }, h('i', { html: icon('down') }), h('span', null, h('b', null, 'Instálala en tu iPhone'), h('small', null, 'Tendrá su icono y funcionará sin internet'))), retosMini()),
-    seguir(),
-    LINES.map((l, i) => [titulo(l.n, h('button.todos', { onclick: () => { sfx.tap(); app.filter = l.id; saveApp(); pos.juegos = 0; juegos(); } }, 'Ver ' + GAMES.filter(g => g.l === l.id).length, h('i', { html: icon('next') }))), h('div.fila', null, orden(l.id).map(carta)), i === 1 && azar()]));
+    seguir(), estrenos(), juntos(),
+    LINES.filter(l => l.id !== 'amigos').map((l, i) => [titulo(l.n, h('button.todos', { onclick: () => { sfx.tap(); app.filter = l.id; saveApp(); pos.juegos = 0; juegos(); } }, 'Ver ' + GAMES.filter(g => g.l === l.id).length, h('i', { html: icon('next') }))), h('div.fila', null, orden(l.id).map(carta)), i === 1 && azar()]));
+}
+const todos = (f, n) => h('button.todos', { onclick: () => { sfx.tap(); app.filter = f; saveApp(); pos.juegos = 0; juegos(); } }, 'Ver ' + n, h('i', { html: icon('next') }));
+/** Juegos recién llegados que aún no se han probado; la fila desaparece cuando ya se conocen */
+function estrenos() { const N = GAMES.filter(g => g.nw && g.l !== 'amigos'), L = orden(null, N.filter(g => !game(g.id).plays)); return L.length > 2 && [titulo('Recién llegados', todos('nuevos', GAMES.filter(g => g.nw).length)), h('div.fila', null, L.map(carta))]; }
+/** Bloque especial: un móvil para todos */
+function juntos() {
+  const G = cargar('gente'), L = GAMES.filter(g => g.l === 'amigos'), q = [['a5', 74, -8], ['a1', 92, 0], ['a0', 108, 0], ['a2', 90, 0], ['a3', 72, 8]];
+  return h('section.juntos', null, h('div.cara', { 'aria-hidden': 'true' }, q.map(([k, w, r], i) => h('i', { style: { ...G.css(k, w), '--r': r + 'deg', '--n': i } }))), h('div.tit', null, h('div', null, h('h2', null, 'Con amigos'), h('p', null, 'Un solo móvil para todos')), todos('amigos', L.length)), h('div.fila', null, orden('amigos').map(carta)));
 }
 /** Primero lo que aún no se ha probado, en un orden que cambia cada día */
-function orden(l) { const r = rng(today() + l.length * 97); return shuffle(GAMES.filter(g => g.l === l), r); }
+function orden(l, L = GAMES.filter(g => g.l === l)) { const r = rng(today() + (l || 'nuevos').length * 97); return shuffle(L, r); }
 function azar() {
-  const b = (k, t, s) => h('button.tiempo', { class: 't-' + k, onclick: () => sorteo(GAMES.filter(g => g.t === k)) }, h('i', { html: icon(RITMO[k][0], k === 'r') }), h('b', null, t), h('small', null, s));
+  const b = (k, t, s) => h('button.tiempo', { class: 't-' + k, onclick: () => sorteo(GAMES.filter(g => g.t === k && g.l !== 'amigos')) }, h('i', { html: icon(RITMO[k][0], k === 'r') }), h('b', null, t), h('small', null, s));
   return h('div.wrap', null, h('div.elige', null, h('h2', null, '¿Cuánto rato tienes?'), h('p', null, 'Di el tiempo y te saco un juego.'), h('div.tres', null, b('r', '2 min', 'Algo rápido'), b('m', '10 min', 'Una partida'), b('c', 'Sin prisa', 'Para pensar'))));
 }
 function sorteo(L) {
@@ -86,11 +95,11 @@ function sorteo(L) {
 }
 
 /* ── todos los juegos ── */
-const FILTROS = [['todos', 'Todos'], ['fav', 'Favoritos'], ['dos', 'Para dos'], ...LINES.map(l => [l.id, l.n]), ['r', 'Rápidos'], ['c', 'Con calma']];
+const FILTROS = [['todos', 'Todos'], ['fav', 'Favoritos'], ['nuevos', 'Nuevos'], ['dos', 'Para dos o más'], ...LINES.map(l => [l.id, l.n]), ['r', 'Rápidos'], ['c', 'Con calma']];
 export function juegos() {
   if (!FILTROS.some(f => f[0] === app.filter)) app.filter = 'todos';
   const grid = h('div.rejilla'), n = h('span.cuenta');
-  const ok = g => query ? norm(g.n + ' ' + g.d + ' ' + line(g.l).n).includes(norm(query)) : app.filter === 'todos' || (app.filter === 'fav' && game(g.id).fav) || (app.filter === 'dos' && g.two) || app.filter === g.t || app.filter === g.l;
+  const ok = g => query ? norm(g.n + ' ' + g.d + ' ' + line(g.l).n).includes(norm(query)) : app.filter === 'todos' || (app.filter === 'fav' && game(g.id).fav) || (app.filter === 'dos' && (g.two || g.j)) || (app.filter === 'nuevos' && g.nw) || app.filter === g.t || app.filter === g.l;
   const fill = () => { const L = GAMES.filter(ok); n.textContent = L.length; grid.replaceChildren(...L.map(carta)); if (!L.length) grid.append(h('div.vacio', null, mascota('duda', 120), h('b', null, query ? 'No encuentro ese juego' : 'Aún no tienes favoritos'), h('p', null, query ? 'Prueba con otra palabra.' : 'Toca la estrella en la ficha de un juego y lo verás aquí.'))); };
   const chips = h('div.chips', null, FILTROS.map(([k, t]) => h('button.chip', { 'aria-pressed': String(app.filter === k), onclick: e => { sfx.tick(); app.filter = k; query = inp.value = ''; saveApp(); for (const b of chips.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); fill(); } }, t)));
   const inp = h('input', { id: 'buscar', type: 'search', value: query, placeholder: 'Buscar', autocomplete: 'off', 'aria-label': 'Buscar un juego', oninput: e => { query = e.target.value.trim(); fill(); } });
@@ -111,17 +120,17 @@ export function retos() {
 }
 
 /* ── perfil y ajustes ── */
-const RANGO = [[0, 'Recién llegado'], [5, 'Aficionado'], [15, 'Jugador fino'], [30, 'Experto'], [60, 'Maestro'], [100, 'Leyenda'], [150, 'Perfecto']];
+const RANGO = [[0, 'Recién llegado'], [5, 'Aficionado'], [15, 'Jugador fino'], [30, 'Experto'], [60, 'Maestro'], [100, 'Leyenda'], [150, 'Mito'], [GAMES.length * 3, 'Perfecto']];
 let buscar = null; export const ponBuscar = f => { buscar = f; };
 export let offline = false; export const ponOffline = () => { offline = true; const e = $('#off'); if (e) e.replaceChildren(...offTxt()); };
-const offTxt = () => [h('i', { class: offline ? 'si' : '', html: icon(offline ? 'check' : 'down') }), h('span', null, offline ? 'Lista sin conexión' : 'Descargando', h('small', null, offline ? 'Los 50 juegos están guardados en este móvil.' : 'serviceWorker' in navigator ? 'Espera unos segundos con internet.' : 'Este navegador no permite guardarla. Prueba en Safari.'))];
+const offTxt = () => [h('i', { class: offline ? 'si' : '', html: icon(offline ? 'check' : 'down') }), h('span', null, offline ? 'Lista sin conexión' : 'Descargando', h('small', null, offline ? `Los ${GAMES.length} juegos están guardados en este móvil.` : 'serviceWorker' in navigator ? 'Espera unos segundos con internet.' : 'Este navegador no permite guardarla. Prueba en Safari.'))];
 export function perfil() {
   const n = total(), pl = GAMES.filter(g => game(g.id).plays).length, tm = GAMES.reduce((s, g) => s + game(g.id).time, 0), w = GAMES.reduce((s, g) => s + game(g.id).wins, 0), r = RANGO.filter(x => x[0] <= n).pop(), sig = RANGO[RANGO.indexOf(r) + 1];
   const sw = (k, t, s, f) => { const b = h('span.sw', { role: 'switch', 'aria-checked': String(app[k]) }); return h('button.set', { onclick: () => { app[k] = !app[k]; b.setAttribute('aria-checked', String(app[k])); saveApp(); f?.(); sfx.ok(); } }, h('span', null, t, s && h('small', null, s)), b); };
   const th = h('div.seg', null, [['auto', 'Auto'], ['claro', 'Claro'], ['oscuro', 'Oscuro']].map(([k, t]) => h('button', { 'aria-pressed': String(app.theme === k), onclick: () => { app.theme = k; saveApp(); theme(); perfil(); } }, t)));
   pantalla('perfil', cab('Perfil'), h('div.wrap', null,
-    h('div.rango', null, mascota(n >= 30 ? 'fiesta' : 'hola', 104), h('div', null, h('h2', null, r[1]), h('p', null, sig ? `Te faltan ${sig[0] - n} estrellas para ${sig[1]}` : 'Tienes las 150 estrellas'), h('div.barra', null, h('i', { style: { width: (sig ? (n - r[0]) / (sig[0] - r[0]) : 1) * 100 + '%' } })))),
-    h('div.nums', null, [[n, 'estrellas de 150'], [pl, 'juegos probados'], [w, w === 1 ? 'victoria' : 'victorias'], [horas(tm), 'jugando']].map(([a, b]) => h('div', null, h('b', null, a), h('small', null, b)))),
+    h('div.rango', null, mascota(n >= 30 ? 'fiesta' : 'hola', 104), h('div', null, h('h2', null, r[1]), h('p', null, sig ? `Te faltan ${sig[0] - n} estrellas para ${sig[1]}` : `Tienes las ${GAMES.length * 3} estrellas`), h('div.barra', null, h('i', { style: { width: (sig ? (n - r[0]) / (sig[0] - r[0]) : 1) * 100 + '%' } })))),
+    h('div.nums', null, [[n, `estrellas de ${GAMES.length * 3}`], [pl, 'juegos probados'], [w, w === 1 ? 'victoria' : 'victorias'], [horas(tm), 'jugando']].map(([a, b]) => h('div', null, h('b', null, a), h('small', null, b)))),
     h('div.tit.in', null, h('h2', null, 'Tus estrellas')),
     LINES.map(l => { const G = GAMES.filter(g => g.l === l.id), k = G.reduce((s, g) => s + nStars(g.id), 0); return h('details.col', { open: k > 0 }, h('summary', null, h('b', null, l.n), h('span', null, `${k} de ${G.length * 3}`), h('div.barra', null, h('i', { style: { width: k / G.length / 3 * 100 + '%' } }))), h('div.minis', null, G.map(g => h('button', { class: nStars(g.id) ? '' : 'no', 'aria-label': g.n, onclick: abrir(g) }, pic(g.id), stars(nStars(g.id)))))); }),
     h('div.tit.in', null, h('h2', null, 'Ajustes')),
@@ -154,11 +163,11 @@ export function ficha(g, sinAnim) {
   const v = h('div.ficha', { style: cvars(g.id), class: sinAnim ? 'quieta' : '' }, hero,
     h('button.redondo.izq', { 'aria-label': 'Volver', html: icon('back'), onclick: () => { sfx.tap(); go(volver); } }), fav,
     h('div.panel', null,
-      h('div.meta', null, h('span', null, line(g.l).n), h('span', { html: icon(RITMO[g.t][0], g.t === 'r') }, RITMO[g.t][1]), g.two && h('span', { html: icon('users') }, '2 jugadores')),
+      h('div.meta', null, h('span', null, line(g.l).n), h('span', { html: icon(RITMO[g.t][0], g.t === 'r') }, RITMO[g.t][1]), (g.j || g.two) && h('span', { html: icon('users') }, g.j ? `${g.j} jugadores` : '1 o 2 jugadores')),
       h('div.goals', null, [0, 1, 2].map(i => h('div', { class: st.stamps[i] ? 'on' : '' }, h('i', { html: icon('star', true) }), h('span', null, goal(g, i)[0])))),
       isLv && h('section', null, h('h3', null, 'Niveles', h('small', null, `${done} de ${g.lv}`)), lv),
       g.o.map(([k, t, vs]) => { const s = h('div.seg', null, vs.map((n, i) => h('button', { 'aria-pressed': String(st.opts[k] === i), onclick: e => { st.opts[k] = i; saveGame(g.id); sfx.tick(); for (const b of s.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); pon(); } }, n))); return h('section', null, h('h3', null, t), s); }),
-      st.plays > 0 && h('section', null, h('h3', null, 'Tus números'), h('div.nums', null, !isLv && g.s[0][0] !== 'w' && h('div', null, best, h('small', null, g.rec === 'max' ? 'récord' : 'mejor')), g.rec === 'time' && h('div', null, best, h('small', null, 'mejor tiempo')), h('div', null, h('b', null, st.plays), h('small', null, st.plays === 1 ? 'partida' : 'partidas')), st.wins > 0 && h('div', null, h('b', null, st.wins), h('small', null, st.wins === 1 ? 'victoria' : 'victorias')), h('div', null, h('b', null, horas(st.time)), h('small', null, 'jugando')))),
+      st.plays > 0 && h('section', null, h('h3', null, 'Tus números'), h('div.nums', null, !isLv && !'wn'.includes(g.s[0][0]) && h('div', null, best, h('small', null, g.rec === 'max' ? 'récord' : 'mejor')), g.rec === 'time' && h('div', null, best, h('small', null, 'mejor tiempo')), h('div', null, h('b', null, st.plays), h('small', null, st.plays === 1 ? 'partida' : 'partidas')), st.wins > 0 && h('div', null, h('b', null, st.wins), h('small', null, st.wins === 1 ? 'victoria' : 'victorias')), h('div', null, h('b', null, horas(st.time)), h('small', null, 'jugando')))),
       h('section', null, h('h3', null, 'Cómo se juega'), h('ol.how', null, g.how.map((t, i) => h('li', null, h('b', null, i + 1), h('span', null, t)))))),
     h('div.foot', null, sv ? [h('button.btn.alt', { onclick: () => start(false) }, 'Nueva'), h('button.btn', { onclick: () => start(true) }, h('i', { html: icon('play', true) }), 'Continuar')] : h('button.btn', { onclick: () => start(false) }, h('i', { html: icon('play', true) }), jugar)));
   pon(); lab(); root.replaceChildren(v);

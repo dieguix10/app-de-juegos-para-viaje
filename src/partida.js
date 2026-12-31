@@ -2,7 +2,7 @@
 import { h, $, fmt, mmss, today, clamp } from './core/util.js';
 import { app, saveApp, game, saveGame, putSave } from './core/store.js';
 import { sfx, vib } from './core/audio.js';
-import { goal } from './catalog.js';
+import { goal, esDos } from './catalog.js';
 import { icon } from './icons.js';
 import { root, isDark, chrome, cvars, pic, mascota, nStars, stars, toast, sheet, confetti, contar } from './ui.js';
 import { dailyList } from './retos.js';
@@ -12,6 +12,8 @@ import RUN from './games/index.js';
 import PAL from './paleta.js';
 import { trama } from './core/trama.js';
 
+// La pantalla no se apaga mientras se juega (iOS 16.4 o posterior)
+let luz = null; const despierto = si => { if (!si) { luz?.release?.().catch(() => {}); luz = null; } else if (!luz || luz.released) navigator.wakeLock?.request('screen').then(l => { if (current) luz = l; else l.release().catch(() => {}); }).catch(() => {}); };
 let current = null; export const actual = () => current;
 export function play(g, { resume = null } = {}) {
   current?.kill(); const st = game(g.id); let t0 = performance.now(), used = 0, paused = false, over = false, inst = null, saves = false, menu = null, timers = new Set(), tick = null, base = resume?.time || 0;
@@ -19,10 +21,10 @@ export function play(g, { resume = null } = {}) {
   const V = h('div.play', { data: { game: g.id }, style: cvars(g.id) }, h('div.bar', null, h('button', { 'aria-label': 'Salir', html: icon('back'), onclick: () => (over || saves || api.time() < 6) ? quit() : pauseMenu(true) }), hud, h('button', { 'aria-label': 'Pausa', html: icon('pause'), onclick: () => pauseMenu() })), area, tools);
   const flush = () => { if (!paused) { used += (performance.now() - t0) / 1000; } t0 = performance.now(); };
   const setPause = p => { if (p === paused) return; flush(); paused = p; p ? inst?.pause?.() : inst?.resume?.(); };
-  const kill = () => { if (!V.isConnected && !current) return; flush(); st.time += used; used = 0; st.last = Date.now(); saveGame(g.id); inst?.destroy?.(); clearInterval(tick); timers.forEach(clearTimeout); timers.clear(); document.removeEventListener('visibilitychange', vis); mq.removeEventListener('change', giro); current = null; };
+  const kill = () => { if (!V.isConnected && !current) return; flush(); st.time += used; used = 0; st.last = Date.now(); saveGame(g.id); inst?.destroy?.(); clearInterval(tick); timers.forEach(clearTimeout); timers.clear(); document.removeEventListener('visibilitychange', vis); despierto(false); mq.removeEventListener('change', giro); current = null; };
   const quit = () => { kill(); ficha(g, true); };
   const again = () => { kill(); putSave(g.id, null); play(g); };
-  const vis = () => { if (document.hidden) { api.onhide?.(); if (!over && !menu) pauseMenu(); } };
+  const vis = () => { if (document.hidden) { api.onhide?.(); if (!over && !menu) pauseMenu(); } else despierto(true); };
   document.addEventListener('visibilitychange', vis);
   const mq = matchMedia('(orientation:landscape) and (max-height:480px) and (pointer:coarse)'); let gi = null;
   const giro = () => { if (mq.matches && !gi) { V.append(gi = h('div.giro', null, h('i'), 'Gira el móvil')); setPause(true); } else if (!mq.matches && gi) { gi.remove(); gi = null; if (!menu) setPause(false); } };
@@ -64,7 +66,7 @@ export function play(g, { resume = null } = {}) {
       setTimeout(() => { if (current !== me) return; r.win === false && !rec ? sfx.lose() : sfx.win(); if (r.win || rec || news.length) confetti(); showEnd(r, rec, news); if (news.length) setTimeout(sfx.stamp, 480); }, r.delay ?? 700);
     },
   };
-  const two = () => g.two && api.opts.modo === (g.id === 'dados' ? 2 : 1);
+  const two = () => esDos(g, api.opts);
   function showEnd(r, rec, news) {
     const lv = g.lv && g.id !== 'panal', last = api.level >= (g.lv || 0) - 1; $('.toast', root)?.remove();
     const title = r.title || (r.win === true ? (lv ? 'Nivel superado' : '¡Has ganado!') : r.win === false ? 'Esta vez no' : 'Fin de la partida');
@@ -81,5 +83,7 @@ export function play(g, { resume = null } = {}) {
   if (resume?.opts) api.opts = { ...api.opts, ...resume.opts }; if (resume?.lv != null) api.level = resume.lv;
   { const [a, b, k = '#fff'] = PAL[g.id]; api.theme(a, k, b); const t = trama(g.id, k !== '#fff'); if (t) V.prepend(h('div.trama', { style: { backgroundImage: t } })); else V.classList.add('libre'); } root.replaceChildren(V); V.scrollTop = 0;
   const arranca = () => { if (current !== me) return; t0 = performance.now(); inst = RUN[g.id](api) || null; if (inst?.clock !== false && g.rec === 'time') api.clock(); if (paused) inst?.pause?.(); giro(); };
-  const sp = cargar(g.id); if (!sp || sp.lista) { api.sp = sp; arranca(); } else sp.carga.then(() => { api.sp = sp; arranca(); });
+  const sp = cargar(g.id), ge = g.l === 'amigos' || g.id === 'ritmo' ? cargar('gente') : null; api.sp = sp; api.ge = ge; const faltan = [sp, ge].filter(x => x && !x.lista);
+  if (faltan.length) Promise.all(faltan.map(x => x.carga)).then(arranca); else arranca();
+  despierto(true);
 }

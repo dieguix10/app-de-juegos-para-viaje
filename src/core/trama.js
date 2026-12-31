@@ -11,6 +11,7 @@ const DE = {
   serpiente: ['bola', 'estrella'], piezas: ['bloque', 'cubo'], ladrillos: ['estrella', 'bola'], dosmil: L('2', '4', '8', '16'), joyas: ['diamante', 'hex', 'tri', 'octo'], encaje: ['cubo', 'bloque'], frascos: ['frasco', 'bola'], cables: ['bola', 'aro'], almacen: ['caja'], atasco: ['coche'], trazo: ['aro', 'cubo'],
   sudoku: L('1', '5', '9', '3', '7'), buscaminas: ['bandera', 'mina'], nonograma: ['cubo', 'cruz'], binario: ['sol', 'luna'], reinas: ['corona'], codigo: ['bola', 'aro'], cinco: L('A', 'Ñ', 'S', 'E', 'R'), sopa: L('S', 'O', 'P', 'A'), panal: ['hex'], rosco: L('A', 'B', 'C', 'Z'), crucigrama: L('C', 'R', 'U', 'Z'), banderas: ['bandera', 'aro'],
   solitario: PALOS, cartablanca: PALOS, spider: ['pica', 'corazon'], brisca: ESP, escoba: ESP, ajedrez: ['peon', 'corona'], damas: ['aro', 'corona'], cuatro: ['aro', 'bola'], reversi: ['bola', 'aro'], flota: ['barco'], domino: ['domino'], parchis: ['peon', 'dado'], dados: ['dado'], hockey: ['aro'],
+  billar: ['bola', 'aro'], mahjong: ['corazon', 'estrella', 'trebol', 'corona'], parejas: ['estrella', 'corazon'], reflejos: ['estrella', 'bola'], impostor: L('?', '!'), sindecirlo: L('?', '!', '#'), pinta: ['estrella', 'sol', 'corazon'], bomba: ['mina', 'estrella'],
 };
 const POS = [[34, 38, 1.75, -14], [118, 26, 1.1, 18], [92, 98, 2.05, 9], [170, 82, 1.3, -20], [26, 128, 1.2, 16], [150, 154, 1.8, -8], [82, 170, 1.05, 24]];
 export function trama(id, claro) {

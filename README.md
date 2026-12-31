@@ -1,6 +1,6 @@
 # Recreo
 
-50 juegos en una sola app. Gratis, sin anuncios, sin cuentas y sin conexión.
+70 juegos en una sola app. Gratis, sin anuncios, sin cuentas y sin conexión.
 
 **Abrir:** https://dieguix10.github.io/app-de-juegos-para-viaje/
 
@@ -15,12 +15,14 @@ Necesita iOS 16.2 o posterior.
 
 ## Los juegos
 
-- **Arcade**: Serpiente, Piezas, Ladrillos, Planeo, Torre, Saltarín, Cruce, Invasores, Comepuntos, Macedonia, Pinball, Burbujas, Minigolf.
-- **Puzles**: 2048, Joyas, Encaje, Frascos, Cables, Almacén, Atasco, Un trazo, Planetas.
+- **Arcade**: Serpiente, Piezas, Ladrillos, Planeo, Torre, Saltarín, Cruce, Invasores, Comepuntos, Macedonia, Pinball, Burbujas, Pesca, Lengüetazo, Teclas, Defensa.
+- **Con amigos** (varias personas en un solo móvil): Sumo, Circuito, Estelas, Fútbol chapas, Tanques, Reflejos, El impostor, Sin decirlo, Pinta y adivina, La bomba.
+- **Puzles**: 2048, Joyas, Encaje, Frascos, Cables, Almacén, Atasco, Un trazo, Planetas, Mahjong, Parejas.
 - **Lógica**: Sudoku, Buscaminas, Nonograma, Sol y luna, Reinas, Puentes, Código.
 - **Palabras**: Cinco letras, El globo, Sopa de letras, Panal, De la A a la Z, Crucigrama, Banderas.
 - **Cartas**: Solitario, Carta blanca, Araña, Brisca, Escoba.
-- **Mesa**: Ajedrez, Damas, Cuatro en raya, Reversi, Hundir la flota, Dominó, Parchís, Cinco dados, Hockey de aire.
+- **Deportes**: Minigolf, Hockey de aire, Billar, Bolos, Canastas, Carretera.
+- **Mesa**: Ajedrez, Damas, Cuatro en raya, Reversi, Hundir la flota, Dominó, Parchís, Cinco dados.
 
 Cada juego tiene tres estrellas y cada día salen tres retos. Todo se guarda en el propio dispositivo.
 
@@ -37,6 +39,7 @@ npm run dev     # compila en dist/ y lo sirve en local
 - `src/games/`: un archivo por juego.
 - `src/core/`: motor de lienzo, figuras, sonido, cartas y tableros.
 - `src/motor/`: rivales de ajedrez, damas, reversi y cuatro en raya, en un hilo aparte.
+- `src/core/juntos.js`, `src/core/grupo.js`: lo común de los juegos para varias personas.
 - `src/data/`: niveles y palabras, creados con los guiones de `tools/`.
 - `src/img/`: portadas y figuras en 3D, creadas con los guiones de `tools/blender/`.
 

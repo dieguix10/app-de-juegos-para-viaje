@@ -1,9 +1,9 @@
-// Retos del día y racha. Los tres retos dependen solo de la fecha: todos los móviles ven los mismos.
+// Retos del día y racha. Los tres retos dependen solo de la fecha y nunca son de los juegos para varios: todos los móviles ven los mismos.
 import { today, rng, pick, shuffle } from './core/util.js';
 import { app } from './core/store.js';
 import { GAMES, LINES, goal } from './catalog.js';
 export function dailyList(d = today()) {
-  const r = rng(d * 7 + 13), ls = shuffle(LINES.map(l => l.id), r).slice(0, 3);
+  const r = rng(d * 7 + 13), ls = shuffle(LINES.map(l => l.id).filter(l => l !== 'amigos'), r).slice(0, 3);
   return ls.map((l, i) => {
     const g = pick(GAMES.filter(g => g.l === l && g.id !== 'minigolf'), r); const k = g.s[0][0];
     if (g.lv && k === 'l') return { g, t: 'Completa un nivel', f: x => x.win };

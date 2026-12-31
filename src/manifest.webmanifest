@@ -1,7 +1,7 @@
 {
-  "name": "Recreo, 50 juegos",
+  "name": "Recreo, 70 juegos",
   "short_name": "Recreo",
-  "description": "50 juegos en una sola app. Gratis, sin anuncios y sin conexión.",
+  "description": "70 juegos en una sola app. Gratis, sin anuncios y sin conexión.",
   "id": "./", "start_url": "./", "scope": "./",
   "display": "standalone", "orientation": "portrait",
   "lang": "es", "background_color": "#F3F2FA", "theme_color": "#F3F2FA",

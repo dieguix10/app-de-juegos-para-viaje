@@ -1,0 +1,48 @@
+import { stage, rr, circ, txt, vgrad, glow, sombra } from '../core/engine.js';
+import { TAU, clamp, rnd } from '../core/util.js';
+import { COL, cara, sitios, deQuien, boton, rondas, podio, aDosLados } from '../core/juntos.js';
+// Trazados en un cuadro de 1 × 1; el ocho lleva un puente en el cruce
+const PIS = [
+  [[.5, .05], [.8, .08], [.93, .22], [.9, .36], [.72, .47], [.72, .55], [.9, .66], [.93, .8], [.78, .94], [.5, .95], [.2, .93], [.07, .78], [.08, .5], [.07, .22], [.22, .07]],
+  [[.5, .5], [.72, .4], [.91, .26], [.8, .08], [.5, .05], [.2, .08], [.09, .26], [.28, .4], [.5, .5], [.72, .6], [.91, .74], [.8, .92], [.5, .95], [.2, .92], [.09, .74], [.28, .6]],
+  [[.12, .06], [.42, .05], [.55, .15], [.45, .27], [.5, .37], [.72, .36], [.75, .18], [.86, .06], [.94, .2], [.93, .55], [.93, .82], [.8, .95], [.62, .88], [.6, .7], [.46, .6], [.32, .7], [.32, .88], [.2, .95], [.07, .84], [.07, .5], [.06, .2]],
+], VUEL = 6, N = 480;
+export default api => {
+  const n = api.opts.jug + 2, pi = api.opts.pista, AL = 84, AN = n * 19 + 16; let Z = [], T = [], L = 1, C = [], t = 0, dedos = {}, r, Y0 = 0, Y1 = 0, deco = [], fin = 0, orden = [], humo = [], pue = null;
+  function traza(S) {
+    Y0 = AL + 12; Y1 = S.H - AL - 12; const m = AN / 2 + 7, B = PIS[pi].map(([x, y]) => [m + (x - .06) / .88 * (360 - m * 2), Y0 + m + (y - .05) / .9 * (Y1 - Y0 - m * 2)]), k = B.length, F = [];
+    for (let i = 0; i < k; i++) for (let j = 0; j < 40; j++) { const u = j / 40, [a, b, c, d] = [B[(i + k - 1) % k], B[i], B[(i + 1) % k], B[(i + 2) % k]]; F.push([0, 1].map(q => .5 * (2 * b[q] + (c[q] - a[q]) * u + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * u * u + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * u ** 3))); }
+    const D = [0]; for (let i = 0; i < F.length; i++) { const a = F[i], b = F[(i + 1) % F.length]; D.push(D[i] + Math.hypot(b[0] - a[0], b[1] - a[1])); } L = D.at(-1); T = []; let j = 0; for (let i = 0; i < N; i++) { const q = i / N * L; while (D[j + 1] < q) j++; const u = (q - D[j]) / (D[j + 1] - D[j]), a = F[j], b = F[(j + 1) % F.length]; T.push({ x: a[0] + (b[0] - a[0]) * u, y: a[1] + (b[1] - a[1]) * u }); }
+    T.forEach((p, i) => { const a = T[(i + N - 3) % N], b = T[(i + 3) % N]; p.a = Math.atan2(b.y - a.y, b.x - a.x); }); const K = T.map((p, i) => { const a = T[(i + N - 5) % N].a, b = T[(i + 5) % N].a; let d = b - a; d = Math.atan2(Math.sin(d), Math.cos(d)); return d / (10 / N * L); }); T.forEach((p, i) => { let s = 0; for (let q = -4; q <= 4; q++) s += K[(i + q + N) % N]; p.k = s / 9; });
+    pue = pi === 1 ? [N * .5 - 46, N * .5 + 46] : null; if (pue) { let m = 1e9, c = 0; for (let i = N * .3 | 0; i < N * .7; i++) { const d = Math.hypot(T[i].x - T[0].x, T[i].y - T[0].y); if (d < m) { m = d; c = i; } } pue = [c - 34, c + 34]; }
+    deco = []; for (let g = 0; g < 400 && deco.length < 16; g++) { const x = rnd(12, 348), y = rnd(Y0 + 8, Y1 - 8), R = rnd(13, 21); if (T.some(p => Math.hypot(p.x - x, p.y - y) < AN / 2 + R + 2) || deco.some(d => Math.hypot(d.x - x, d.y - y) < d.R + R)) continue; deco.push({ x, y, R, q: Math.random() < .5 ? 'arbol' : 'arbol2', a: rnd(0, 6) }); } deco.sort((a, b) => a.y - b.y);
+  }
+  const en = (s, l) => { const i = ((s / L * N) % N + N) % N, a = i | 0, u = i - a, p = T[a], q = T[(a + 1) % N], d = Math.atan2(Math.sin(q.a - p.a), Math.cos(q.a - p.a)), g = p.a + d * u, o = (l - (n - 1) / 2) * 19; return { x: p.x + (q.x - p.x) * u - Math.sin(g) * o, y: p.y + (q.y - p.y) * u + Math.cos(g) * o, a: g, k: p.k, i: a }; };
+  function cinta(c, w, col, a = 0, b = N, o = 0, dash) { c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; c.lineCap = 'butt'; c.beginPath(); for (let i = a; i <= b; i++) { const p = T[(i + N) % N], x = p.x - Math.sin(p.a) * o, y = p.y + Math.cos(p.a) * o; i === a ? c.moveTo(x, y) : c.lineTo(x, y); } if (b - a >= N) c.closePath(); if (dash) c.setLineDash(dash); c.stroke(); c.setLineDash([]); }
+  function asfalto(c, a = 0, b = N) { cinta(c, AN + 12, '#C9D0E6', a, b); cinta(c, AN + 10, '#ffffff', a, b); for (const s of [-1, 1]) cinta(c, 5, '#FF3D4A', a, b, s * (AN / 2 + 2.5), [11, 11]); cinta(c, AN, '#4B4668', a, b); cinta(c, AN - 5, '#575178', a, b); for (let l = 0; l < n; l++) { const o = (l - (n - 1) / 2) * 19; cinta(c, 7, '#6A6390', a, b, o); cinta(c, 2.4, '#1B1730', a, b, o); cinta(c, 1, COL[l], a, b, o - 4.4); } }
+  function coche(c, k, i) { const p = en(k.s, i); if (k.fuera > 0) { const e = 1.25 - k.fuera, x = k.x + k.vx * Math.min(e, .5), y = k.y + k.vy * Math.min(e, .5); c.globalAlpha = clamp(k.fuera * 2.4, 0, 1); sombra(c, x, y + 8, 26, 16, .4); api.sp?.draw(c, 'c' + i, x, y - Math.sin(Math.min(1, e * 2) * Math.PI) * 16, 41, { rot: k.a0 + e * 11 }); c.globalAlpha = 1; return; } const inc = clamp(p.k * k.v * k.v / 2400, -.4, .4); sombra(c, p.x + 2, p.y + 5, 25, 18, .5, '#0a0620'); api.sp?.draw(c, 'c' + i, p.x, p.y, 41, { rot: p.a + inc }); }
+  const S = stage(api, {
+    minH: 580, maxH: 820, step: 1 / 120, resize(S) { Z = sitios(n, S, AL, 5); traza(S); },
+    down(x, y, id) { dedos[id] = deQuien(n, S, x, y); }, up(x, y, id) { delete dedos[id]; },
+    key(k, d) { const i = ' lpq'.indexOf(k); if (i >= 0 && i < n) d ? dedos['k' + k] = i : delete dedos['k' + k]; },
+    update(dt) {
+      t += dt; r.paso(dt); humo = humo.filter(h => (h.l -= dt * 1.8) > 0); if (!bot) { const on = new Set(Object.values(dedos)); C.forEach((k, i) => { k.on = on.has(i); }); } if (r.fase === 'cuenta') return;
+      C.forEach((k, i) => {
+        if (k.fuera > 0) { k.fuera -= dt; if (k.fuera <= 0) { k.v = 0; k.cal = 0; } return; } if (k.fin) { k.v = Math.max(60, k.v - 200 * dt); k.s += k.v * dt; return; }
+        k.v = clamp(k.v + (k.on ? 175 - k.v * .28 : -290) * dt, 0, 330); const p = en(k.s, i), g = Math.abs(p.k) * k.v * k.v / 760; k.s += k.v * dt; k.roce = g;
+        if (g > .72 && Math.random() < .35) humo.push({ x: p.x - Math.cos(p.a) * 16, y: p.y - Math.sin(p.a) * 16, l: 1 }); if (g > 1) k.cal += (g - .92) * dt * 7; else k.cal = Math.max(0, k.cal - dt * 1.5);
+        if (k.cal > .42) { k.fuera = 1.25; k.x = p.x; k.y = p.y; k.a0 = p.a; k.vx = Math.cos(p.a) * k.v * .75; k.vy = Math.sin(p.a) * k.v * .75; k.cal = 0; api.sfx.hit(); api.sfx.whoosh(); api.vib(30); S.shake(5); S.burst(p.x, p.y, ['#fff', COL[i], '#FFC629'], 16, { v: 160 }); return; }
+        const u = Math.floor(k.s / L); if (u > k.u) { k.u = u; if (u >= VUEL) { k.fin = true; orden.push(i); api.sfx[orden.length === 1 ? 'horn' : 'ok'](); S.burst(p.x, p.y, COL, 40, { sq: true, v: 220 }); if (orden.length === 1) fin = t; } else { api.sfx.note(u + 2, .16); if (u === VUEL - 1) S.say(p.x, p.y - 24, 'Última', '#fff', 22); } }
+      });
+      if (fin && r.fase !== 'fin' && (t - fin > 7 || orden.length >= n - 1)) { r.fase = 'fin'; const o = [...orden, ...C.map((_, i) => i).filter(i => !orden.includes(i)).sort((a, b) => C[b].s - C[a].s)]; podio(api, C.map(k => k.fin ? 'Meta' : `Vuelta ${k.u + 1}`), { orden: o, delay: 1300 }); }
+    },
+    draw(c, S) {
+      S.cielo(c, vgrad(c, S.y0, S.y1, '#FFC23D', '#FF8A1F')); S.capa('pista', 1, c => { c.save(); c.shadowColor = '#7a3a00aa'; c.shadowBlur = 22 * S.k; c.shadowOffsetY = 6 * S.k; c.fillStyle = '#3FBF55'; rr(c, 3, Y0 - 3, 354, Y1 - Y0 + 6, 26); c.fill(); c.restore(); c.save(); rr(c, 3, Y0 - 3, 354, Y1 - Y0 + 6, 26); c.clip(); c.fillStyle = '#4BCB60'; for (let y = Y0 - 3, i = 0; y < Y1; y += 34, i++) if (i % 2) c.fillRect(0, y, 360, 34); glow(c, 60, Y0, 260, '#d8ff9a', .4); cinta(c, AN + 20, '#1f8a3a55', 0, N); c.restore(); asfalto(c); const p = T[0]; c.save(); c.translate(p.x, p.y); c.rotate(p.a); for (let i = 0; i < Math.ceil(AN / 6); i++) for (let j = 0; j < 2; j++) { c.fillStyle = (i + j) % 2 ? '#fff' : '#1B1730'; c.fillRect(-6 + j * 6, -AN / 2 + i * 6, 6, Math.min(6, AN - i * 6)); } c.restore(); for (const d of deco) { sombra(c, d.x + 3, d.y + 7, d.R * 1.25, d.R * .9, .4, '#0a4020'); api.sp?.draw(c, d.q, d.x, d.y, d.R * 2.2); } });
+      for (const h of humo) { c.globalAlpha = h.l * .5; c.fillStyle = '#fff'; circ(c, h.x, h.y, 9 - h.l * 5); c.fill(); } c.globalAlpha = 1;
+      const arr = k => pue && !k.fuera && (() => { const i = ((k.s / L * N) % N + N) % N; return i > pue[0] - 8 && i < pue[1] + 8; })(); C.forEach((k, i) => { if (!arr(k)) coche(c, k, i); }); if (pue) { S.capa('puente', 1, c => { c.save(); c.shadowColor = '#0a0620cc'; c.shadowBlur = 12 * S.k; c.shadowOffsetY = 9 * S.k; cinta(c, AN + 14, '#C9D0E6', pue[0], pue[1]); c.restore(); asfalto(c, pue[0], pue[1]); }); C.forEach((k, i) => { if (arr(k)) coche(c, k, i); }); }
+      Z.forEach((z, i) => { const k = C[i], q = orden.indexOf(i); boton(c, api, z, i, { on: k.on, fn: (c, w, h, y) => { cara(api, c, i, -w / 2 + 40, y - 2, 54); const x0 = -w / 2 + 74, ww = w / 2 - 14 - x0; txt(c, q >= 0 ? `${q + 1}.º` : k.fuera > 0 ? '¡Fuera!' : r.fase === 'cuenta' ? 'Acelera' : `${Math.min(VUEL, k.u + 1)} de ${VUEL}`, x0, y - 14, 25, '#fff', { al: 'left', w: 900 }); c.fillStyle = '#00000030'; rr(c, x0, y + 8, ww, 12, 6); c.fill(); const g = clamp(k.v / 300, 0, 1); if (g > .03) { c.fillStyle = k.roce > .9 ? '#FFE27A' : '#fff'; rr(c, x0, y + 8, Math.max(12, ww * g), 12, 6); c.fill(); } } }); }); r.pinta(c);
+    },
+  });
+  let bot = false; const nueva = () => { C = Array.from({ length: n }, () => ({ s: 0, v: 0, u: 0, on: false, fuera: 0, cal: 0, roce: 0, fin: false })); orden = []; fin = 0; };
+  nueva(); r = rondas(api, S, { n, meta: 1, nueva }); r.empieza(); S.r = r; S.C = () => C; S.bot = () => { bot = true; C.forEach((k, i) => { let m = 0; for (let d = 0; d < 70; d += 6) m = Math.max(m, Math.abs(en(k.s + d, i).k)); k.on = k.v * k.v * m < 640 - i * 30; }); }; return S.start();
+};

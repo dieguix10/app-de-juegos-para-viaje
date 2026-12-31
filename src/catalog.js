@@ -1,14 +1,16 @@
-// Los 50 juegos. l: categoría · t: r(ápido) m(edio) c(on calma) · o: opciones · s: las tres estrellas
-// Estrellas: p:N puntos · l:N niveles · L todos los niveles · w:N victorias · d:i ganar en la dificultad i · t:S menos de S segundos
+// Los 70 juegos. l: categoría · t: r(ápido) m(edio) c(on calma) · o: opciones · s: las tres estrellas
+// Estrellas: p:N puntos · l:N niveles · L todos los niveles · w:N victorias · d:i ganar en la dificultad i · t:S menos de S segundos · n:N partidas jugadas
 export const LINES = [
   { id: 'arcade', n: 'Arcade', c: '#FF3B5C', d: 'Reflejos y buena mano' },
+  { id: 'amigos', n: 'Con amigos', c: '#FF7A1F', d: 'Varios en el mismo móvil' },
   { id: 'puzle', n: 'Puzles', c: '#2F6BFF', d: 'Encajar, ordenar, despejar' },
   { id: 'logica', n: 'Lógica', c: '#8B45FF', d: 'Números y deducción' },
   { id: 'palabras', n: 'Palabras', c: '#FF9500', d: 'Letras, pistas y banderas' },
   { id: 'cartas', n: 'Cartas', c: '#10B25F', d: 'Baraja española y francesa' },
+  { id: 'deporte', n: 'Deportes', c: '#12A5D8', d: 'Puntería, pulso y velocidad' },
   { id: 'mesa', n: 'Mesa', c: '#F0359A', d: 'Contra la máquina o entre dos' },
 ];
-const RIVAL = ['modo', 'Rival', ['La máquina', 'Dos jugadores'], 0], DIF = ['dif', 'Nivel', ['Fácil', 'Medio', 'Difícil'], 0];
+const RIVAL = ['modo', 'Rival', ['La máquina', 'Dos jugadores'], 0], DIF = ['dif', 'Nivel', ['Fácil', 'Medio', 'Difícil'], 0], JUG = ['jug', 'Jugadores', ['2', '3', '4'], 0], VEZ = ['n:1', 'n:5', 'n:15'];
 const G = [
   ['serpiente', 'Serpiente', 'arcade', 'r', 'Come, crece y no te muerdas la cola.', ['Desliza el dedo hacia donde quieras girar. No hace falta levantarlo.', 'Cada manzana suma 1. La fruta dorada suma 5, pero dura poco.', 'Sin paredes sales por el lado contrario.'], { u: 'puntos', o: [['dif', 'Velocidad', ['Tranquila', 'Normal', 'Rápida'], 1], ['muro', 'Bordes', ['Con pared', 'Abiertos'], 0]], s: ['p:15', 'p:35', 'p:70'] }],
   ['piezas', 'Piezas', 'arcade', 'm', 'Las piezas caen: completa filas antes de que lleguen arriba.', ['Arrastra a los lados para mover, toca para girar.', 'Arrastra hacia abajo para acelerar; un golpe seco hacia abajo la deja caer.', 'Desliza hacia arriba para guardar la pieza y usarla luego.', 'Cuatro filas de golpe valen mucho más que una a una.'], { u: 'puntos', o: [['ini', 'Nivel inicial', ['1', '5', '9'], 0]], s: ['p:2000', 'p:10000', 'p:30000'] }],
@@ -22,7 +24,21 @@ const G = [
   ['corte', 'Macedonia', 'arcade', 'r', 'Corta la fruta al vuelo y esquiva las bombas.', ['Desliza el dedo a través de la fruta.', 'Cortar tres o más de un solo trazo da puntos extra.', 'En Clásico, tres frutas perdidas o una bomba terminan la partida.'], { u: 'frutas', o: [['modo', 'Modo', ['Clásico', '60 segundos'], 0]], s: ['p:40', 'p:100', 'p:200'] }],
   ['pinball', 'Pinball', 'arcade', 'm', 'Setas, túnel, multiplicador y mucho rebote.', ['Toca la mitad izquierda o la derecha para mover cada palanca.', 'Tira del lanzador hacia abajo y suelta para sacar la bola.', 'Enciende las tres letras de OLÉ para subir el multiplicador.'], { u: 'puntos', s: ['p:10000', 'p:50000', 'p:150000'] }],
   ['burbujas', 'Burbujas', 'arcade', 'm', 'Apunta, junta tres del mismo color y hazlas caer.', ['Arrastra para apuntar y suelta para disparar.', 'Tres o más iguales explotan, y lo que cuelga se cae.', 'Toca la burbuja pequeña para cambiarla por la siguiente.'], { lv: 60, s: ['l:5', 'l:20', 'L'] }],
-  ['minigolf', 'Minigolf', 'arcade', 'm', 'Dos recorridos de nueve hoyos con arena, agua y molinos.', ['Pon el dedo en cualquier sitio, tira hacia atrás y suelta.', 'Cuanto más estires, más fuerte sale la bola.', 'La arena frena, el agua devuelve la bola y cuesta un golpe.'], { u: 'golpes', rec: 'min', o: [['dif', 'Recorrido', ['Jardín', 'Costa'], 0]], s: ['f:g1', 'f:g2', 'f:g3'] }],
+  ['pesca', 'Pesca', 'arcade', 'm', 'Baja hondo, esquiva los peces y súbelos todos de vuelta.', ['Arrastra el dedo para mover el anzuelo. Al bajar, esquiva los peces.', 'En cuanto pica uno empieza la subida: ahora engancha todos los que quepan.', 'Con las monedas de cada lance eliges una mejora. Tienes cinco lances.', 'Las medusas te sueltan la mitad de la pesca.'], { nw: 1, u: 'monedas', s: ['p:300', 'p:900', 'p:2000'] }],
+  ['rana', 'Lengüetazo', 'arcade', 'r', 'Una rana que se columpia con la lengua de flor en flor.', ['Mantén el dedo para engancharte a la flor más cercana.', 'Suelta en el momento justo para salir volando.', 'Cada mosca suma 5 metros; la dorada, 20. Las flores amarillas se rompen enseguida.'], { nw: 1, u: 'metros', s: ['p:100', 'p:300', 'p:800'] }],
+  ['ritmo', 'Teclas', 'arcade', 'r', 'Doce melodías que suenan con tus dedos.', ['Toca cada tecla de color cuando baje a la zona iluminada.', 'En las largas, deja el dedo puesto hasta el final.', 'Si fallas demasiadas, se acaba la energía y la canción.'], { nw: 1, lv: 12, s: ['l:3', 'l:8', 'L'] }],
+  ['torres', 'Defensa', 'arcade', 'c', 'Levanta torres y que nadie llegue al castillo.', ['Toca una casilla libre y elige una torre.', 'Toca una torre para mejorarla o venderla.', 'El cañón dispara rápido, el hielo frena, el rayo salta entre enemigos y el mortero da a un grupo.', 'Llama a la siguiente oleada antes de tiempo y ganas monedas.'], { nw: 1, u: 'oleadas', o: [['mapa', 'Mapa', ['Prado', 'Desierto', 'Nieve'], 0]], s: ['p:10', 'p:20', 'p:30'] }],
+
+  ['sumo', 'Sumo', 'amigos', 'r', 'Un botón por persona: empuja a los demás fuera del ring.', ['Dejad el móvil en la mesa. Cada persona tiene su botón.', 'Tu personaje gira solo. Mantén el botón y saldrá corriendo hacia donde mira.', 'La estrella te hace enorme durante unos segundos.', 'El ring encoge: no os durmáis.'], { nw: 1, j: '2 a 4', o: [JUG], s: VEZ }],
+  ['circuito', 'Circuito', 'amigos', 'r', 'Coches de pista: un dedo, un acelerador.', ['Mantén tu botón para acelerar y suéltalo para frenar.', 'Si entras muy rápido en una curva, el coche se sale.', 'Gana quien antes complete las vueltas.'], { nw: 1, j: '2 a 4', o: [JUG, ['pista', 'Pista', ['Riñón', 'Ocho', 'Serpiente'], 0]], s: VEZ }],
+  ['estelas', 'Estelas', 'amigos', 'r', 'No choques con nada: ni con tu propia estela.', ['Usa tus dos flechas para girar.', 'Todo lo que dibujas se queda en la pista. Aprovecha los huecos.', 'Cada vez que alguien choca, los demás suman un punto.'], { nw: 1, j: '2 a 4', o: [JUG], s: VEZ }],
+  ['chapas', 'Fútbol chapas', 'amigos', 'm', 'Un partido de chapas de los de toda la vida.', ['Por turnos: tira de una de tus chapas hacia atrás y suelta.', 'Cuanto más estires, más fuerte sale.', 'Jugad uno a cada lado. Los goles en propia puerta también cuentan.'], { nw: 1, j: '2', o: [['goles', 'Gana quien llegue a', ['3 goles', '5 goles', '7 goles'], 0]], s: VEZ }],
+  ['tanques', 'Tanques', 'amigos', 'm', 'Apunta, calcula el viento y borra media montaña.', ['Por turnos: arrastra hacia atrás para apuntar y suelta para disparar.', 'El viento cambia en cada ronda.', 'Los disparos especiales se gastan. Gana el último tanque en pie.'], { nw: 1, j: '2 a 4', o: [JUG], s: VEZ }],
+  ['reflejos', 'Reflejos', 'amigos', 'r', 'Quien antes lo vea y antes toque, gana.', ['Leed la orden: «toca cuando sea verde», «toca si hay tres iguales»…', 'El primero que acierta suma un punto.', 'Si tocas cuando no toca, pierdes uno.'], { nw: 1, j: '2 a 4', o: [JUG], s: VEZ }],
+  ['impostor', 'El impostor', 'amigos', 'm', 'Todos saben la palabra menos uno. ¿Quién disimula?', ['Pasad el móvil: cada persona ve la palabra en secreto. El impostor no la verá.', 'Por turnos, decid una pista que no sea demasiado clara.', 'Hablad y votad. Si pilláis al impostor, aún puede salvarse adivinando la palabra.'], { nw: 1, j: '3 a 12', o: [['pista', 'El impostor sabe', ['Nada', 'El tema'], 1]], s: VEZ }],
+  ['sindecirlo', 'Sin decirlo', 'amigos', 'm', 'Explica la palabra sin usar las cuatro prohibidas.', ['Haced dos equipos. Una persona explica y su equipo adivina.', 'No vale decir la palabra, ni las prohibidas, ni gestos.', 'El otro equipo mira la pantalla y vigila.'], { nw: 1, j: '4 o más', o: [['tpo', 'Turnos de', ['45 s', '60 s', '90 s'], 1]], s: VEZ }],
+  ['pinta', 'Pinta y adivina', 'amigos', 'm', 'Uno dibuja, los demás gritan lo que creen ver.', ['Pasad el móvil a quien le toca: solo esa persona ve la palabra.', 'Dibuja sin hablar ni escribir letras.', 'Quien acierta gana 2 puntos, y quien dibuja, 1.'], { nw: 1, j: '3 a 12', o: [['tpo', 'Turnos de', ['45 s', '60 s', '90 s'], 1]], s: VEZ }],
+  ['bomba', 'La bomba', 'amigos', 'r', 'Di una palabra y pasa el móvil antes de que explote.', ['Sale un tema o una sílaba. Di una palabra que encaje.', 'Toca «Pasar» y dale el móvil a la siguiente persona.', 'A quien le explote pierde una vida. Tenéis tres cada uno.'], { nw: 1, j: '2 a 12', o: [['modo', 'Salen', ['Temas', 'Sílabas', 'Las dos'], 2]], s: VEZ }],
 
   ['dosmil', '2048', 'puzle', 'm', 'Desliza, suma parejas y llega a la ficha grande.', ['Desliza en cualquier dirección: todas las fichas se mueven.', 'Dos iguales que chocan se suman.', 'Puedes deshacer hasta tres veces por partida.'], { u: 'puntos', o: [['tam', 'Tablero', ['4 × 4', '5 × 5'], 0]], s: ['f:512', 'f:1024', 'f:2048'] }],
   ['joyas', 'Joyas', 'puzle', 'r', 'Alinea tres gemas y encadena explosiones.', ['Desliza una gema hacia la de al lado para cambiarlas.', 'Cuatro en línea crean una gema rayo; cinco, un prisma.', 'Las cascadas multiplican los puntos.'], { u: 'puntos', o: [['modo', 'Modo', ['90 segundos', '30 jugadas'], 1]], s: ['p:3000', 'p:8000', 'p:16000'] }],
@@ -33,6 +49,8 @@ const G = [
   ['atasco', 'Atasco', 'puzle', 'm', 'Saca el coche rojo del aparcamiento.', ['Arrastra los vehículos: solo avanzan o retroceden.', 'Haz hueco hasta que el coche rojo llegue a la salida.', 'Cada nivel indica el mínimo de movimientos posible.'], { lv: 60, s: ['l:5', 'l:25', 'L'] }],
   ['trazo', 'Un trazo', 'puzle', 'r', 'Recorre todas las casillas sin levantar el dedo.', ['Empieza en el punto y arrastra.', 'Pasa por cada casilla una sola vez.', 'Vuelve atrás por el trazo para corregir.'], { lv: 80, s: ['l:10', 'l:35', 'L'] }],
   ['planetas', 'Planetas', 'puzle', 'm', 'Suelta planetas: dos iguales se funden en uno mayor.', ['Arrastra para elegir dónde cae y suelta.', 'Dos planetas iguales que se tocan forman el siguiente.', 'Si rebosan la línea durante dos segundos, se acaba.'], { u: 'puntos', s: ['p:800', 'p:2000', 'f:sol'] }],
+  ['mahjong', 'Mahjong', 'puzle', 'c', 'Quita las fichas de dos en dos hasta vaciar la mesa.', ['Toca dos fichas iguales para quitarlas.', 'Solo puedes coger las que tienen libre el lado izquierdo o el derecho y nada encima.', 'Todos los niveles tienen solución. Si te atascas, mezcla.'], { nw: 1, lv: 48, s: ['l:3', 'l:15', 'L'] }],
+  ['parejas', 'Parejas', 'puzle', 'r', 'Dale la vuelta a dos y recuerda dónde estaban.', ['Toca dos cartas. Si son iguales, son tuyas.', 'Contra alguien, quien acierta repite turno.', 'Gana quien junte más parejas.'], { nw: 1, u: 'intentos', rec: 'min', o: [['modo', 'Rival', ['Sin rival', 'La máquina', 'Dos jugadores'], 0], ['dif', 'Cartas', ['16', '24', '36'], 0]], s: ['w:1', 'f:memo', 'f:p36'] }],
 
   ['sudoku', 'Sudoku', 'logica', 'c', 'Del 1 al 9, sin repetir.', ['Toca una casilla y luego un número.', 'Con el lápiz apuntas candidatos.', 'Cada fila, columna y cuadro lleva los nueve números.'], { rec: 'time', o: [['dif', 'Nivel', ['Fácil', 'Medio', 'Difícil', 'Experto'], 0]], s: ['w:1', 'd:1', 'd:2'] }],
   ['buscaminas', 'Buscaminas', 'logica', 'm', 'Despeja el campo con lógica y buen pulso.', ['Toca para descubrir. Mantén pulsado para poner una bandera.', 'El número dice cuántas minas hay alrededor.', 'Toca un número ya completo para abrir sus vecinas. El primer toque nunca explota.'], { rec: 'time', o: [DIF], s: ['w:1', 'd:1', 'd:2'] }],
@@ -56,6 +74,13 @@ const G = [
   ['brisca', 'Brisca', 'cartas', 'm', 'La de toda la vida, contra la máquina.', ['Gana la baza la carta más alta del palo de salida, o el triunfo.', 'As 11, tres 10, rey 4, caballo 3, sota 2. Gana quien pase de 60.', 'Con el siete de triunfo cambias la carta de debajo del mazo.'], { u: 'puntos', o: [DIF], s: ['w:1', 'w:10', 'f:capote'] }],
   ['escoba', 'Escoba', 'cartas', 'm', 'Suma quince y barre la mesa.', ['Suma 15 con una carta tuya y las de la mesa. Sota 8, caballo 9, rey 10.', 'Si te llevas toda la mesa, es escoba: un punto.', 'También puntúan más cartas, más oros, más sietes y el siete de oros. Gana quien llega a 21.'], { o: [DIF], s: ['w:1', 'w:5', 'd:2'] }],
 
+  ['minigolf', 'Minigolf', 'deporte', 'm', 'Dos recorridos de nueve hoyos con arena, agua y molinos.', ['Pon el dedo en cualquier sitio, tira hacia atrás y suelta.', 'Cuanto más estires, más fuerte sale la bola.', 'La arena frena, el agua devuelve la bola y cuesta un golpe.'], { u: 'golpes', rec: 'min', o: [['dif', 'Recorrido', ['Jardín', 'Costa'], 0]], s: ['f:g1', 'f:g2', 'f:g3'] }],
+  ['hockey', 'Hockey de aire', 'deporte', 'r', 'Rápido, ruidoso y mejor entre dos.', ['Arrastra tu maza en tu mitad del campo.', 'Entre dos, dejad el móvil en la mesa y jugad cada uno en un lado.', 'Gana quien llega a 7.'], { o: [RIVAL, DIF], s: ['w:1', 'd:1', 'd:2'] }],
+  ['billar', 'Billar', 'deporte', 'm', 'Bola 8 con efecto y bolas que ruedan de verdad.', ['Arrastra por la mesa para apuntar.', 'Baja la barra de la derecha para dar fuerza y suelta para tirar.', 'La primera bola que metas decide tu grupo: lisas o rayadas. Al final, la 8.', 'Toca la bola pequeña para dar efecto. Si metes la blanca, el rival la coloca donde quiera.'], { nw: 1, o: [RIVAL, DIF], s: ['w:1', 'd:1', 'd:2'] }],
+  ['bolos', 'Bolos', 'deporte', 'm', 'Diez turnos, diez bolos y mucho efecto.', ['Arrastra la bola a los lados para colocarte.', 'Lánzala con un gesto rápido hacia arriba.', 'Si curvas el gesto, la bola hace efecto.', 'Un pleno suma las dos tiradas siguientes; un semipleno, la siguiente.'], { nw: 1, u: 'puntos', o: [['modo', 'Partida', ['En solitario', 'Dos jugadores'], 0]], s: ['p:80', 'p:130', 'p:180'] }],
+  ['canasta', 'Canastas', 'deporte', 'r', 'Un gesto, un tiro y la red que suena.', ['Desliza hacia la canasta para tirar.', 'Limpia vale 2; si toca el aro, 1.', 'Con tres seguidas la bola arde y todo vale el doble.'], { nw: 1, u: 'puntos', o: [['modo', 'Modo', ['60 segundos', 'Sin fallar'], 0]], s: ['p:15', 'p:35', 'p:70'] }],
+  ['carrera', 'Carretera', 'deporte', 'm', 'Playa, bosque, desierto, ciudad y nieve a toda velocidad.', ['Arrastra a los lados para conducir. El coche acelera solo.', 'Adelanta sin chocar: pasar rozando da tiempo extra.', 'Llega a cada control antes de que se acabe el reloj.'], { nw: 1, u: 'metros', s: ['p:3000', 'p:8000', 'p:16000'] }],
+
   ['ajedrez', 'Ajedrez', 'mesa', 'c', 'Tres rivales de la máquina o un amigo enfrente.', ['Toca una pieza para ver adónde puede ir.', 'Incluye enroque, captura al paso y coronación.', 'Entre dos, las piezas negras se ven del revés para jugar cara a cara.'], { o: [RIVAL, DIF, ['color', 'Juegas con', ['Blancas', 'Negras'], 0]], s: ['w:1', 'd:1', 'd:2'] }],
   ['damas', 'Damas', 'mesa', 'm', 'Reglas españolas: la dama vuela.', ['Las fichas avanzan en diagonal y capturan saltando.', 'Comer es obligatorio, y siempre la jugada que más come.', 'Al llegar al fondo, la ficha se hace dama y recorre toda la diagonal.'], { o: [RIVAL, DIF], s: ['w:1', 'd:1', 'd:2'] }],
   ['cuatro', 'Cuatro en raya', 'mesa', 'r', 'Deja caer fichas y alinea cuatro.', ['Toca una columna para soltar tu ficha.', 'Vale en horizontal, vertical y diagonal.'], { o: [RIVAL, DIF], s: ['w:1', 'd:1', 'd:2'] }],
@@ -64,9 +89,10 @@ const G = [
   ['domino', 'Dominó', 'mesa', 'm', 'Fichas, puntas y a cerrar la ronda.', ['Coloca una ficha que coincida con una de las puntas.', 'Si no puedes, roba; sin mazo, pasas.', 'Quien cierra suma los puntos del rival. Gana quien llega a 50.'], { o: [DIF], s: ['w:1', 'w:5', 'd:2'] }],
   ['parchis', 'Parchís', 'mesa', 'c', 'Come una, cuenta veinte.', ['Con un 5 sale ficha. Con un 6 repites; al tercer 6, a casa.', 'Comer suma 20 y llegar a meta, 10.', 'Dos fichas juntas forman barrera. En los seguros no te comen.'], { o: [['riv', 'Jugadores', ['Tú y 1 rival', 'Tú y 3 rivales', 'Dos personas'], 1]], s: ['w:1', 'w:5', 'f:limpio'] }],
   ['dados', 'Cinco dados', 'mesa', 'm', 'Tres tiradas por turno y trece casillas.', ['Toca los dados que quieras guardar y vuelve a tirar.', 'Elige una casilla para apuntar cada turno.', 'Con 63 en la parte de arriba ganas 35 extra.'], { u: 'puntos', o: [['modo', 'Partida', ['En solitario', 'Contra la máquina', 'Dos jugadores'], 0]], s: ['p:150', 'p:220', 'p:300'] }],
-  ['hockey', 'Hockey de aire', 'mesa', 'r', 'Rápido, ruidoso y mejor entre dos.', ['Arrastra tu maza en tu mitad del campo.', 'Entre dos, dejad el móvil en la mesa y jugad cada uno en un lado.', 'Gana quien llega a 7.'], { o: [RIVAL, DIF], s: ['w:1', 'd:1', 'd:2'] }],
 ];
 export const GAMES = G.map(([id, n, l, t, d, how, x], i) => ({ id, n, l, t, d, how, num: i + 1, rec: 'max', o: [], two: (x.o || []).some(o => o[2].some(v => /^Dos /.test(v))), ...x }));
+/** ¿Es una partida entre dos personas? */
+export const esDos = (g, op) => g.two && g.o.some(([k, , v]) => k === 'modo' && /^Dos /.test(v[op[k]]));
 export const byId = Object.fromEntries(GAMES.map(g => [g.id, g]));
 export const line = id => LINES.find(l => l.id === id);
 
@@ -74,6 +100,7 @@ const F = {
   g1: ['Termina un recorrido', r => r.done], g2: ['Termina un recorrido en 30 golpes', r => r.done && r.score <= 30], g3: ['Termina un recorrido en 24 golpes', r => r.done && r.score <= 24],
   512: ['Consigue la ficha 512', r => r.tile >= 512], 1024: ['Consigue la ficha 1024', r => r.tile >= 1024], 2048: ['Consigue la ficha 2048', r => r.tile >= 2048],
   sol: ['Forma un Sol', r => r.sol], cinco: ['Acierta en 5 intentos o menos', r => r.win && r.score <= 5], tres: ['Acierta en 3 intentos o menos', r => r.win && r.score <= 3],
+  memo: ['Acaba las 16 cartas en 14 intentos o menos', r => r.win && r.opts.modo === 0 && r.opts.dif === 0 && r.score <= 14], p36: ['Gana con 36 cartas', r => r.win && r.opts.dif === 2],
   genio: ['Llega a rango Genio', r => r.genio], capote: ['Gana con más de 90 puntos', r => r.win && r.score > 90], limpio: ['Gana sin que te coman ninguna', r => r.win && r.limpio],
 };
 /** Devuelve [texto, función(resultado, estadísticas)] para la estrella i del juego */
@@ -84,8 +111,9 @@ export function goal(g, i) {
     case 'l': return [`Completa ${n} niveles`, (r, st) => Object.keys(st.levels).length >= n];
     case 'L': return [`Completa los ${g.lv} niveles`, (r, st) => Object.keys(st.levels).length >= g.lv];
     case 'w': return [n === 1 ? 'Gana una partida' : `Gana ${n} partidas`, (r, st) => st.wins >= n];
-    case 'd': { const o = g.o.find(o => o[0] === 'dif'); return [`Gana en «${o[2][n]}»`, r => r.win && r.opts.dif === n && !(r.opts.modo === 1 && g.two)]; }
+    case 'd': { const o = g.o.find(o => o[0] === 'dif'); return [`Gana en «${o[2][n]}»`, r => r.win && r.opts.dif === n && !esDos(g, r.opts)]; }
     case 't': return [`Gana en menos de ${n / 60} minutos`, r => r.win && r.time < n];
+    case 'n': return [n === 1 ? 'Juega una partida' : `Juega ${n} partidas`, (r, st) => st.plays >= n];
     case 'f': return F[v];
   }
 }
