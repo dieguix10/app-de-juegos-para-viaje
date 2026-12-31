@@ -2,7 +2,7 @@
 
 50 juegos para el viaje. Se instala en el iPhone desde Safari y funciona sin conexión.
 
-**Abrir:** https://dieguix10.github.io/ventanilla/
+**Abrir:** https://dieguix10.github.io/app-de-juegos-para-viaje/
 
 ## Instalar en el iPhone
 
