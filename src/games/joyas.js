@@ -26,7 +26,8 @@ export default api => {
       for (let x = 0; x < N; x++) { let w = N - 1; for (let y = N - 1; y >= 0; y--) if (g[y][x]) { const q = g[y][x]; if (w !== y) { g[w][x] = q; g[y][x] = null; q.y = w; } w--; } for (let i = 0; w >= 0; w--, i++) g[w][x] = mk(x, w, Math.random() * K | 0, -1 - i); } await api.wait(330); }
     if (chain >= 4) api.toast(['', '', '', '', '¡Bien!', '¡Genial!', '¡Menuda cascada!'][Math.min(chain, 6)], 900); if (!find()) { api.toast('Sin jugadas: barajo'); fill(); await api.wait(500); }
   }
-  function end() { busy = false; if (!over && !timed && moves <= 0) { over = true; api.end({ score }); } }
+  function end() { busy = false; if (!over && !timed && moves <= 0) { over = true; api.end({ score }); } else guarda(); }
+  const guarda = () => { if (!timed && !over) api.save({ s: { g: g.map(r => r.map(q => [q.k, q.s])), score, moves } }); }, rs = !timed && api.resume?.s;
   const cell = (x, y) => { const a = Math.floor((x - OX) / C), b = Math.floor((y - oy) / C); return a >= 0 && b >= 0 && a < N && b < N ? [a, b] : null; };
   const S = stage(api, {
     minH: 480, resize(S) { oy = (S.H - N * C) / 2; }, down(x, y) { const p = cell(x, y); if (!p) return; if (sel && Math.abs(sel[0] - p[0]) + Math.abs(sel[1] - p[1]) === 1) { const s = sel; sel = null; S.drag = null; attempt(s, p); return; } sel = p; S.drag = p; api.sfx.tick(); }, move(x, y, dx, dy, id, p) { if (!S.drag) return; const X = x - p.sx, Y = y - p.sy; if (Math.hypot(X, Y) > 17) { const a = S.drag; S.drag = null; attempt(a, Math.abs(X) > Math.abs(Y) ? [a[0] + Math.sign(X), a[1]] : [a[0], a[1] + Math.sign(Y)]); } },
@@ -38,5 +39,5 @@ export default api => {
       for (const r of rays) { c.globalAlpha = r.l / .35; c.fillStyle = r.c; const w = 20 * r.l / .35; r.h ? c.fillRect(OX, oy + (r.y + .5) * C - w / 2, N * C, w) : c.fillRect(OX + (r.x + .5) * C - w / 2, oy, w, N * C); c.globalAlpha = 1; } c.restore(); if (timed && !over) { c.fillStyle = '#1D0A3C'; rr(c, OX - 5, oy + N * C + 16, N * C + 10, 12, 6); c.fill(); c.fillStyle = left < 10 ? '#FF4D73' : '#FFC629'; rr(c, OX - 3, oy + N * C + 18, Math.max(8, (N * C + 6) * clamp(left / 90, 0, 1)), 8, 4); c.fill(); }
     },
   });
-  fill(); hud(); S.bot = () => { if (!busy) { const f = find(); f && attempt(...f); } }; void txt; void pick; return S.start();
+  if (rs) { g = rs.g.map((r, y) => r.map(([k, s], x) => Object.assign(mk(x, y, k, y - N - 1), { s }))); ({ score, moves } = rs); } else fill(); hud(); guarda(); S.bot = () => { if (!busy) { const f = find(); f && attempt(...f); } }; void txt; void pick; return S.start();
 };
