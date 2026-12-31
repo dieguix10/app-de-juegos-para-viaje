@@ -112,6 +112,7 @@ export function retos() {
 
 /* ── perfil y ajustes ── */
 const RANGO = [[0, 'Recién llegado'], [5, 'Aficionado'], [15, 'Jugador fino'], [30, 'Experto'], [60, 'Maestro'], [100, 'Leyenda'], [150, 'Perfecto']];
+let buscar = null; export const ponBuscar = f => { buscar = f; };
 export let offline = false; export const ponOffline = () => { offline = true; const e = $('#off'); if (e) e.replaceChildren(...offTxt()); };
 const offTxt = () => [h('i', { class: offline ? 'si' : '', html: icon(offline ? 'check' : 'down') }), h('span', null, offline ? 'Lista sin conexión' : 'Descargando', h('small', null, offline ? 'Los 50 juegos están guardados en este móvil.' : 'serviceWorker' in navigator ? 'Espera unos segundos con internet.' : 'Este navegador no permite guardarla. Prueba en Safari.'))];
 export function perfil() {
@@ -125,7 +126,7 @@ export function perfil() {
     LINES.map(l => { const G = GAMES.filter(g => g.l === l.id), k = G.reduce((s, g) => s + nStars(g.id), 0); return h('details.col', { open: k > 0 }, h('summary', null, h('b', null, l.n), h('span', null, `${k} de ${G.length * 3}`), h('div.barra', null, h('i', { style: { width: k / G.length / 3 * 100 + '%' } }))), h('div.minis', null, G.map(g => h('button', { class: nStars(g.id) ? '' : 'no', 'aria-label': g.n, onclick: abrir(g) }, pic(g.id), stars(nStars(g.id)))))); }),
     h('div.tit.in', null, h('h2', null, 'Ajustes')),
     h('div.grupo', null, sw('sound', 'Sonido', 'El interruptor de silencio del iPhone también manda.'), sw('vib', 'Vibración', null, () => vib(15)), h('div.set', null, h('span', null, 'Aspecto'), th)),
-    h('div.grupo', null, h('div.set.off', { id: 'off' }, offTxt()), h('button.set', { onclick: installSheet }, h('span', null, 'Instalar en el iPhone', h('small', null, 'Cómo ponerla en la pantalla de inicio')), h('i', { html: icon('next') }))),
+    h('div.grupo', null, h('div.set.off', { id: 'off' }, offTxt()), h('button.set', { onclick: installSheet }, h('span', null, 'Instalar en el iPhone', h('small', null, 'Cómo ponerla en la pantalla de inicio')), h('i', { html: icon('next') })), h('button.set', { onclick: () => buscar ? buscar() : location.reload() }, h('span', null, 'Buscar actualización', h('small', null, `Tienes la versión ${VERSION}`)), h('i', { html: icon('down') }))),
     h('div.grupo', null, h('button.set', { onclick: borrar }, h('span', null, 'Borrar mi progreso'), h('i', { html: icon('trash') }))),
     h('p.nota', null, 'Todo se guarda solo en este dispositivo: sin cuentas, sin anuncios y sin enviar nada a ningún servidor.'),
     h('p.nota', null, 'Tipografía Gabarito (OFL). Banderas de country-flag-icons (MIT). Diccionario an-array-of-spanish-words (MIT) y frecuencias de FrequencyWords (CC BY-SA 4.0).')));
