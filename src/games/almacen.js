@@ -12,7 +12,7 @@ export default api => {
   }
   api.tools([{ icon: 'undo', label: 'Deshacer', on() { if (done || !hist.length) return; const s = hist.pop(); for (const q of [p, ...B]) { q.fx = q.x; q.fy = q.y; } [p.x, p.y] = s.p; B.forEach((b, i) => { [b.x, b.y] = s.b[i]; b.on = goal(b.x, b.y); }); moves = Math.max(0, moves - 1); t = 0; hud(); S.wake(); } }, { icon: 'restart', label: 'Reiniciar', on() { load(); S.wake(); } }]);
   const S = stage(api, {
-    lazy: true, minH: 440, swipe: go, swipeMin: 26, resize(S) { C = Math.min(350 / w, (S.H - 30) / h, 62); ox = (360 - C * w) / 2; oy = (S.H - C * h) / 2; }, update(dt) { t = Math.min(1, t + dt * 9); wind = Math.max(0, wind - dt); },
+    lazy: true, minH: 440, swipe: go, swipeMin: 26, swipeNext: 62, resize(S) { C = Math.min(350 / w, (S.H - 30) / h, 62); ox = (360 - C * w) / 2; oy = (S.H - C * h) / 2; }, update(dt) { t = Math.min(1, t + dt * 9); wind = Math.max(0, wind - dt); },
     draw(c, S) {
       c.fillStyle = '#E7B987'; c.fillRect(-9, -9, 380, S.H + 20); const X = x => ox + x * C, Y = y => oy + y * C, R = C / 48; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (at(x, y) !== '#') { c.fillStyle = (x + y) % 2 ? '#F6D6AE' : '#FBE2C1'; c.fillRect(X(x), Y(y), C + .5, C + .5); if (at(x, y - 1) === '#') { c.fillStyle = '#0002'; c.fillRect(X(x), Y(y), C, C * .14); } }
       for (const [x, y] of G) { c.fillStyle = '#17A66A33'; rr(c, X(x) + C * .1, Y(y) + C * .1, C * .8, C * .8, C * .14); c.fill(); c.strokeStyle = '#17A66A'; c.lineWidth = 3 * R; c.setLineDash([7 * R, 6 * R]); c.stroke(); c.setLineDash([]); }

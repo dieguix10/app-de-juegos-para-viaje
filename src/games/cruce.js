@@ -23,7 +23,7 @@ export default api => {
   const Y = r => S.H - 150 - (r - cam) * C;
   function die(k) { if (dead) return; dead = k; api.vib(40); if (k === 'agua') { api.sfx.whoosh(); S.burst(p.x, Y(p.r), ['#fff', '#8FD3F0'], 26, { v: 170 }); } else if (k === 'coche') { api.sfx.hit(); S.shake(10); S.burst(p.x, Y(p.r), ['#fff', '#E8E3EE', '#E8392B'], 24, { g: 60 }); } else api.sfx.bad(); api.end({ score: best + coins * 3, text: { agua: 'Al agua. No todos los troncos esperan.', coche: 'Mira a los dos lados la próxima vez.', aguila: 'El águila tenía hambre.', tren: 'Ese tren no hacía parada aquí.' }[k], kv: [['pasos', best], ['monedas', coins]] }); }
   const S = stage(api, {
-    tap: () => go('U'), swipe: go, swipeMin: 24,
+    tap: () => go('U'), swipe: go, swipeMin: 24, swipeNext: 0,
     update(dt) {
       if (p.a < 1) { p.a = Math.min(1, p.a + dt * 8.5); if (p.a === 1) land(); } if (eagle != null) eagle += dt * 1.6; if (dead) return; if (on) { idle += dt; cam = Math.max(cam + dt * (.28 + best * .002), lerp(cam, p.r, Math.min(1, dt * 3.2))); if ((idle > 6.5 || p.r < cam - 3.1)) { eagle = 0; die('aguila'); return; } }
       const l = L[p.r]; if (p.a === 1 && l.k === 'w') { const g = log(l); if (!g) return die('agua'); p.x += l.dir * l.v * dt; if (p.x < -8 || p.x > 368) return die('agua'); } if (p.a > .45 && l.k === 'r') for (const c of l.c) { const x = xOf(l, c); if (p.x + 10 > x && p.x - 10 < x + c.w) return die('coche'); }

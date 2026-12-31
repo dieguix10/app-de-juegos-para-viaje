@@ -25,7 +25,7 @@ export function stage(api, o) {
   const down = e => { if (S.paused) return; e.preventDefault(); const [x, y] = pos(e); try { cv.setPointerCapture(e.pointerId); } catch { /* nada */ } ptr.set(e.pointerId, { x, y, sx: x, sy: y, t: performance.now(), sw: false }); S.wake(); o.down?.(x, y, e.pointerId); };
   const move = e => {
     const p = ptr.get(e.pointerId); if (!p) return; const [x, y] = pos(e); const dx = x - p.x, dy = y - p.y; S.wake(); o.move?.(x, y, dx, dy, e.pointerId, p); p.x = x; p.y = y;
-    if (o.swipe) { const X = x - p.sx, Y = y - p.sy; if (Math.hypot(X, Y) > (o.swipeMin || 18)) { p.sw = true; o.swipe(Math.abs(X) > Math.abs(Y) ? (X > 0 ? 'R' : 'L') : (Y > 0 ? 'D' : 'U')); p.sx = x; p.sy = y; } }
+    if (o.swipe && !(p.sw && o.swipeNext === 0)) { const X = x - p.sx, Y = y - p.sy; if (Math.hypot(X, Y) > (p.sw && o.swipeNext || o.swipeMin || 18)) { p.sw = true; o.swipe(Math.abs(X) > Math.abs(Y) ? (X > 0 ? 'R' : 'L') : (Y > 0 ? 'D' : 'U')); p.sx = x; p.sy = y; } }
   };
   const up = e => { const p = ptr.get(e.pointerId); if (!p) return; ptr.delete(e.pointerId); S.wake(1); const [x, y] = pos(e); if (!p.sw && Math.hypot(x - p.sx, y - p.sy) < 12) o.tap?.(x, y); o.up?.(x, y, e.pointerId, p); };
   cv.addEventListener('pointerdown', down); cv.addEventListener('pointermove', move); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
