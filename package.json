@@ -1,0 +1,15 @@
+{
+  "name": "ventanilla",
+  "version": "1.0.0",
+  "description": "50 juegos para el viaje, sin conexión",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && npx http-server dist -c-1"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "type": "module",
+  "private": true
+}
