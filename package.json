@@ -1,6 +1,6 @@
 {
   "name": "recreo",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "70 juegos en una sola app, sin conexión",
   "scripts": {
     "build": "node build.mjs",

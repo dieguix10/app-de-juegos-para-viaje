@@ -4,7 +4,7 @@ import { unlock } from './core/audio.js';
 import { GAMES, byId } from './catalog.js';
 import { theme, toast } from './ui.js';
 import { play, actual } from './partida.js';
-import { home, juegos, retos, perfil, ficha, ponOffline, ponBuscar } from './pantallas.js';
+import { home, juegos, multi, retos, perfil, ficha, ponOffline, ponBuscar } from './pantallas.js';
 
 theme();
 addEventListener('pointerdown', unlock, true); addEventListener('touchend', unlock, true); addEventListener('keydown', unlock, true);
@@ -12,7 +12,7 @@ document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault());
 
 /* ── arranque ── */
-window.__v = { play: (id, o, lv) => { const s = game(id); byId[id].o.forEach(q => { s.opts[q[0]] ??= q[3]; }); Object.assign(s.opts, o); if (lv != null) s.level = lv; play(byId[id]); }, get cur() { return actual(); }, byId, GAMES, home, juegos, retos, perfil, ficha: id => ficha(byId[id]) };
+window.__v = { play: (id, o, lv) => { const s = game(id); byId[id].o.forEach(q => { s.opts[q[0]] ??= q[3]; }); Object.assign(s.opts, o); if (lv != null) s.level = lv; play(byId[id]); }, get cur() { return actual(); }, byId, GAMES, home, juegos, multi, retos, perfil, ficha: id => ficha(byId[id]) };
 home();
 navigator.storage?.persist?.().catch(() => {});
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

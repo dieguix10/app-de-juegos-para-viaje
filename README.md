@@ -16,7 +16,7 @@ Necesita iOS 16.2 o posterior.
 ## Los juegos
 
 - **Arcade**: Serpiente, Piezas, Ladrillos, Planeo, Torre, Saltarín, Cruce, Invasores, Comepuntos, Macedonia, Pinball, Burbujas, Pesca, Lengüetazo, Teclas, Defensa.
-- **Con amigos** (varias personas en un solo móvil): Sumo, Circuito, Estelas, Fútbol chapas, Tanques, Reflejos, El impostor, Sin decirlo, Pinta y adivina, La bomba.
+- **Multijugador** (varias personas en un solo móvil): Sumo, Circuito, Estelas, Fútbol chapas, Tanques, Reflejos, El impostor, Sin decirlo, Pinta y adivina, La bomba.
 - **Puzles**: 2048, Joyas, Encaje, Frascos, Cables, Almacén, Atasco, Un trazo, Planetas, Mahjong, Parejas.
 - **Lógica**: Sudoku, Buscaminas, Nonograma, Sol y luna, Reinas, Puentes, Código.
 - **Palabras**: Cinco letras, El globo, Sopa de letras, Panal, De la A a la Z, Crucigrama, Banderas.
@@ -39,6 +39,7 @@ npm run dev     # compila en dist/ y lo sirve en local
 - `src/games/`: un archivo por juego.
 - `src/core/`: motor de lienzo, figuras, sonido, cartas y tableros.
 - `src/motor/`: rivales de ajedrez, damas, reversi y cuatro en raya, en un hilo aparte.
+- `src/core/juntos.js`, `src/core/grupo.js`: lo común de los juegos para varias personas.
 - `src/core/juntos.js`, `src/core/grupo.js`: lo común de los juegos para varias personas.
 - `src/data/`: niveles y palabras, creados con los guiones de `tools/`.
 - `src/img/`: portadas y figuras en 3D, creadas con los guiones de `tools/blender/`.

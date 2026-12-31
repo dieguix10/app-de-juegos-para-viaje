@@ -2,7 +2,7 @@
 // Estrellas: p:N puntos · l:N niveles · L todos los niveles · w:N victorias · d:i ganar en la dificultad i · t:S menos de S segundos · n:N partidas jugadas
 export const LINES = [
   { id: 'arcade', n: 'Arcade', c: '#FF3B5C', d: 'Reflejos y buena mano' },
-  { id: 'amigos', n: 'Con amigos', c: '#FF7A1F', d: 'Varios en el mismo móvil' },
+  { id: 'amigos', n: 'Multijugador', c: '#FF4F8B', d: 'Varios en el mismo móvil' },
   { id: 'puzle', n: 'Puzles', c: '#2F6BFF', d: 'Encajar, ordenar, despejar' },
   { id: 'logica', n: 'Lógica', c: '#8B45FF', d: 'Números y deducción' },
   { id: 'palabras', n: 'Palabras', c: '#FF9500', d: 'Letras, pistas y banderas' },
@@ -91,6 +91,15 @@ const G = [
   ['dados', 'Cinco dados', 'mesa', 'm', 'Tres tiradas por turno y trece casillas.', ['Toca los dados que quieras guardar y vuelve a tirar.', 'Elige una casilla para apuntar cada turno.', 'Con 63 en la parte de arriba ganas 35 extra.'], { u: 'puntos', o: [['modo', 'Partida', ['En solitario', 'Contra la máquina', 'Dos jugadores'], 0]], s: ['p:150', 'p:220', 'p:300'] }],
 ];
 export const GAMES = G.map(([id, n, l, t, d, how, x], i) => ({ id, n, l, t, d, how, num: i + 1, rec: 'max', o: [], two: (x.o || []).some(o => o[2].some(v => /^Dos /.test(v))), ...x }));
+/** Apartados de Multijugador: cómo se comparte el móvil */
+export const MODOS = [
+  ['Todos a la vez', 'El móvil en la mesa y cada persona con su botón', ['sumo', 'circuito', 'estelas', 'reflejos']],
+  ['Por turnos', 'Uno juega y los demás esperan su momento', ['chapas', 'tanques']],
+  ['Pasando el móvil', 'De mano en mano, para reírse en grupo', ['impostor', 'sindecirlo', 'pinta', 'bomba']],
+  ['Clásicos para dos', 'También puedes jugarlos a solas', GAMES.filter(g => g.two).map(g => g.id)],
+];
+/** Cuántas personas pueden jugar: [mínimo, máximo] */
+export const cuantos = g => { const [a, b] = (g.j || '2').match(/\d+/g).map(Number); return [a, b || (/más/.test(g.j) ? 99 : a)]; };
 /** ¿Es una partida entre dos personas? */
 export const esDos = (g, op) => g.two && g.o.some(([k, , v]) => k === 'modo' && /^Dos /.test(v[op[k]]));
 export const byId = Object.fromEntries(GAMES.map(g => [g.id, g]));
